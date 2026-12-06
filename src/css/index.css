@@ -7,6 +7,19 @@
     sans-serif;
   --font-mono:
     Menlo, Consolas, Monaco, "Liberation Mono", "Lucida Console", monospace;
+  --color-code: #272822;
+}
+
+/* The light-theme code background is almost the same shade as the dark cards. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-code: var(--color-zinc-900);
+  }
+}
+
+/* Prism sets its own background on <pre>; `:root` outranks it in any load order. */
+:root pre[class*="language-"] {
+  background: var(--color-code);
 }
 
 ::-webkit-color-swatch-wrapper {
