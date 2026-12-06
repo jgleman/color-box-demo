@@ -5,6 +5,7 @@ import { Color, mix, contrast, isColorValid } from "@jgleman/color-box";
 import ColorSwatch from "@components/ColorSwatch";
 import CodeSample from "@components/CodeSample";
 import ColorField from "@components/ColorField";
+import { buildSample } from "@util/buildSample";
 
 function MixColors() {
   const [colorInputA, setColorInputA] = useState("tomato");
@@ -13,19 +14,26 @@ function MixColors() {
   const colorA = new Color(colorInputA);
   const colorB = new Color(colorInputB);
 
-  const contrastRatio =
-    isColorValid(colorA) && isColorValid(colorB)
-      ? contrast(colorA, colorB)
-      : "";
+  const areColorsValid = isColorValid(colorA) && isColorValid(colorB);
+
+  const contrastRatio = areColorsValid ? contrast(colorA, colorB) : "";
 
   const [mixWeight, setMixWeight] = useState(50);
 
-  const colorMix =
-    isColorValid(colorB) && isColorValid(colorA)
-      ? mix(colorB, colorA, mixWeight)
-      : new Color("");
+  const colorMix = areColorsValid
+    ? mix(colorB, colorA, mixWeight)
+    : new Color("");
 
-  const codeSample = `const colorA = new Color(${JSON.stringify(colorInputA)});\nconst colorB = new Color(${JSON.stringify(colorInputB)});\nconst mixedColor = mix(colorB, colorA, ${mixWeight});`;
+  const codeSample = buildSample(
+    ["Color", "contrast", "mix"],
+    [
+      `const colorA = new Color(${JSON.stringify(colorInputA)});`,
+      `const colorB = new Color(${JSON.stringify(colorInputB)});`,
+      `const mixedColor = mix(colorB, colorA, ${mixWeight});`,
+      `const contrastRatio = contrast(colorA, colorB);`,
+      ...(contrastRatio ? [`// ${contrastRatio}`] : []),
+    ],
+  );
 
   return (
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
@@ -102,7 +110,7 @@ function MixColors() {
         </p>
       </div>
 
-      <CodeSample code={codeSample} />
+      <CodeSample code={codeSample} isRunnable={areColorsValid} />
     </div>
   );
 }

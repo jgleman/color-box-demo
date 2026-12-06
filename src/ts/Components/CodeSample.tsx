@@ -5,9 +5,11 @@ declare const Prism: { highlightElement: (el: Element) => void };
 
 interface CodeSampleProps {
   code: string;
+  /** False while the code would throw, which turns off copying. */
+  isRunnable: boolean;
 }
 
-function CodeSample({ code }: CodeSampleProps) {
+function CodeSample({ code, isRunnable }: CodeSampleProps) {
   const codeRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -27,9 +29,14 @@ function CodeSample({ code }: CodeSampleProps) {
           style={{ whiteSpace: "pre-wrap", overflowWrap: "break-word" }}
         />
       </pre>
-      <span className="absolute bottom-1 right-1 h-5 w-5 rounded text-zinc-400">
-        <CopyToClipboard label="code sample" value={code} />
-      </span>
+      <div className="absolute right-1 bottom-1 flex items-center gap-2 text-zinc-400">
+        {isRunnable ? null : (
+          <p className="text-xs text-zinc-300">
+            Enter a valid color to copy this code.
+          </p>
+        )}
+        <CopyToClipboard label="code sample" value={isRunnable ? code : ""} />
+      </div>
     </div>
   );
 }

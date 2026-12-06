@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import {
   Color,
   getHue,
@@ -7,50 +7,61 @@ import {
   getSaturation,
   getLightness,
   setLightness,
-  isColorValid,
 } from "@jgleman/color-box";
 
 import CodeSample from "@components/CodeSample";
 import ColorField from "@components/ColorField";
 import ColorSwatch from "@components/ColorSwatch";
+import { UNCHANGED_HINT, buildSample } from "@util/buildSample";
+import useColorInput from "@util/useColorInput";
 
-/** Slider values for a color: hue in degrees, saturation and lightness as 0-100. */
-function hslSliders(color: Color): { h: number; s: number; l: number } {
-  if (!isColorValid(color)) return { h: 0, s: 0, l: 0 };
-  return {
-    h: getHue(color) || 0,
-    s: Math.round(getSaturation(color) * 100 || 0),
-    l: Math.round(getLightness(color) * 100 || 0),
-  };
+/** Only the properties whose slider has moved; the rest stay as typed. */
+interface HslChanges {
+  h?: number;
+  s?: number;
+  l?: number;
 }
 
 function AdjustHSL() {
-  const [color, setColor] = useState("#00ff00");
+  const [changes, setChanges] = useState<HslChanges>({ h: 280 });
+  const { input, color, isValid, updateInput } = useColorInput("#00ff00", () =>
+    setChanges({}),
+  );
 
-  const colorC = useMemo(() => {
-    return new Color(color);
-  }, [color]);
+  // Rounded for display only. Feeding rounded values back through the setters
+  // would shift a color nobody has adjusted.
+  const h = changes.h ?? Math.round(getHue(color) || 0);
+  const s = changes.s ?? Math.round(getSaturation(color) * 100 || 0);
+  const l = changes.l ?? Math.round(getLightness(color) * 100 || 0);
 
-  const [initial] = useState(() => hslSliders(colorC));
-  const [h, setH] = useState(initial.h);
-  const [s, setS] = useState(initial.s);
-  const [l, setL] = useState(initial.l);
-
-  // Sync the sliders here rather than in an effect, so typing a color doesn't
-  // trigger a second render.
-  function setColorC(val: string): void {
-    setColor(val);
-    const sliders = hslSliders(new Color(val));
-    setH(sliders.h);
-    setS(sliders.s);
-    setL(sliders.l);
+  let resultColor = color;
+  let expression = "color";
+  const setterNames: string[] = [];
+  if (changes.h !== undefined) {
+    resultColor = setHue(resultColor, changes.h);
+    expression = `setHue(${expression}, ${changes.h})`;
+    setterNames.push("setHue");
+  }
+  if (changes.s !== undefined) {
+    resultColor = setSaturation(resultColor, changes.s);
+    expression = `setSaturation(${expression}, ${changes.s})`;
+    setterNames.push("setSaturation");
+  }
+  if (changes.l !== undefined) {
+    resultColor = setLightness(resultColor, changes.l);
+    expression = `setLightness(${expression}, ${changes.l})`;
+    setterNames.push("setLightness");
   }
 
-  const calculatedColor = isColorValid(colorC)
-    ? setLightness(setSaturation(setHue(colorC, h), s), l)
-    : new Color("");
-
-  const codeSample = `const color = new Color(${JSON.stringify(color)});\nconst newColor = setLightness(setSaturation(setHue(color, ${h}), ${s}), ${l});`;
+  const codeSample = buildSample(
+    ["Color", ...setterNames],
+    [
+      `const color = new Color(${JSON.stringify(input)});`,
+      setterNames.length > 0
+        ? `const newColor = ${expression};`
+        : UNCHANGED_HINT,
+    ],
+  );
 
   return (
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
@@ -63,8 +74,8 @@ function AdjustHSL() {
             <ColorField
               id="adjustcolor"
               label="Color"
-              value={color}
-              onChange={setColorC}
+              value={input}
+              onChange={updateInput}
             />
           </div>
         </div>
@@ -85,7 +96,9 @@ function AdjustHSL() {
               value={h}
               min="0"
               max="360"
-              onChange={(e) => setH(parseInt(e.target.value, 10))}
+              onChange={(e) =>
+                setChanges({ ...changes, h: parseInt(e.target.value, 10) })
+              }
             />
           </div>
           <div className="w-full">
@@ -104,7 +117,9 @@ function AdjustHSL() {
               value={s}
               min="0"
               max="100"
-              onChange={(e) => setS(parseInt(e.target.value, 10))}
+              onChange={(e) =>
+                setChanges({ ...changes, s: parseInt(e.target.value, 10) })
+              }
             />
           </div>
           <div className="w-full">
@@ -123,13 +138,18 @@ function AdjustHSL() {
               value={l}
               min="0"
               max="100"
-              onChange={(e) => setL(parseInt(e.target.value, 10))}
+              onChange={(e) =>
+                setChanges({ ...changes, l: parseInt(e.target.value, 10) })
+              }
             />
           </div>
         </div>
-        <ColorSwatch color={calculatedColor} />
+        <ColorSwatch
+          color={isValid ? resultColor : new Color("")}
+          original={isValid ? color : new Color("")}
+        />
       </div>
-      <CodeSample code={codeSample} />
+      <CodeSample code={codeSample} isRunnable={isValid} />
     </div>
   );
 }

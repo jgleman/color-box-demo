@@ -3,18 +3,31 @@ import { Color, lighten, darken, isColorValid } from "@jgleman/color-box";
 import ColorSwatch from "@components/ColorSwatch";
 import CodeSample from "@components/CodeSample";
 import ColorField from "@components/ColorField";
+import { UNCHANGED_HINT, buildSample } from "@util/buildSample";
 
 function LightenDarken() {
   const [ldColor, setLdColor] = useState("#2dd4bf");
-  const [litDark, setlitDark] = useState(0);
+  const [litDark, setlitDark] = useState(-20);
 
   const color = useMemo(() => {
     return new Color(ldColor);
   }, [ldColor]);
 
-  const codeSample = `const color = new Color(${JSON.stringify(ldColor)});\nconst newColor = ${
-    litDark < 0 ? "darken" : "lighten"
-  }(color, ${Math.abs(litDark)});`;
+  const adjust = litDark < 0 ? darken : lighten;
+  const adjustName = litDark < 0 ? "darken" : "lighten";
+  const amount = Math.abs(litDark);
+
+  const resultColor =
+    isColorValid(color) && amount > 0 ? adjust(color, amount) : color;
+
+  const colorLine = `const color = new Color(${JSON.stringify(ldColor)});`;
+  const codeSample =
+    amount > 0
+      ? buildSample(
+          ["Color", adjustName],
+          [colorLine, `const newColor = ${adjustName}(color, ${amount});`],
+        )
+      : buildSample(["Color"], [colorLine, UNCHANGED_HINT]);
 
   return (
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
@@ -63,18 +76,10 @@ function LightenDarken() {
         </div>
 
         <div className="mx-auto w-52">
-          <ColorSwatch
-            color={
-              isColorValid(color)
-                ? litDark < 0
-                  ? darken(color, Math.abs(litDark))
-                  : lighten(color, litDark)
-                : new Color("")
-            }
-          />
+          <ColorSwatch color={resultColor} original={color} />
         </div>
       </div>
-      <CodeSample code={codeSample} />
+      <CodeSample code={codeSample} isRunnable={isColorValid(color)} />
     </div>
   );
 }

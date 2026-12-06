@@ -9,19 +9,18 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   </React.StrictMode>,
 );
 
-// The command itself is static HTML so it shows without JavaScript; only its
+// Each install command is static HTML so it shows without JavaScript; only its
 // copy button needs React.
-const installCommand = document.getElementById(
-  "install-command",
-) as HTMLElement;
+document.querySelectorAll("[data-install]").forEach((install) => {
+  const command = install.querySelector("code") as HTMLElement;
+  const copySlot = install.querySelector("span") as HTMLElement;
 
-ReactDOM.createRoot(
-  document.getElementById("install-copy") as HTMLElement,
-).render(
-  <React.StrictMode>
-    <CopyToClipboard
-      label="install command"
-      value={installCommand.innerText.trim()}
-    />
-  </React.StrictMode>,
-);
+  ReactDOM.createRoot(copySlot).render(
+    <React.StrictMode>
+      <CopyToClipboard
+        label="install command"
+        value={command.innerText.trim()}
+      />
+    </React.StrictMode>,
+  );
+});
