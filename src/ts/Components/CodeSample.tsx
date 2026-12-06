@@ -11,10 +11,11 @@ function CodeSample({ code }: CodeSampleProps) {
   const codeRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (codeRef.current && typeof Prism !== "undefined") {
-      codeRef.current.textContent = code;
-      Prism.highlightElement(codeRef.current);
-    }
+    if (!codeRef.current) return;
+    codeRef.current.textContent = code;
+    // This can run before prism.js loads. Prism highlights existing code blocks
+    // itself on load, so the text only has to be in place by then.
+    if (typeof Prism !== "undefined") Prism.highlightElement(codeRef.current);
   }, [code]);
 
   return (
@@ -23,10 +24,10 @@ function CodeSample({ code }: CodeSampleProps) {
         <code
           ref={codeRef}
           className="language-js"
-          style={{ whiteSpace: "pre-wrap" }}
+          style={{ whiteSpace: "pre-wrap", overflowWrap: "break-word" }}
         />
       </pre>
-      <span className="absolute bottom-1 right-1 h-5 w-5 rounded">
+      <span className="absolute bottom-1 right-1 h-5 w-5 rounded text-zinc-400">
         <CopyToClipboard label="code sample" value={code} />
       </span>
     </div>

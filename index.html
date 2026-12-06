@@ -6,7 +6,7 @@
       name="description"
       content="color-box is a set of functions that makes manipulating colors using JavaScript or TypeScript easy"
     />
-    <link rel="icon" type="image/svg" href="colorbox.svg" />
+    <link rel="icon" type="image/svg+xml" href="colorbox.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>color-box : jgleman.com</title>
     <script type="module" src="/src/ts/main.tsx" async></script>
@@ -41,11 +41,11 @@
         A Modern JavaScript Color Library
       </p>
       <span
-        class="my-5 rounded-full bg-teal-950/10 px-3 py-1 font-mono text-xs text-teal-950/60 dark:bg-white/10 dark:text-white/60"
+        class="my-5 rounded-full bg-teal-950/10 px-3 py-1 font-mono text-xs text-teal-950 dark:bg-black/20 dark:text-white"
         >v%COLOR_BOX_VERSION%</span
       >
       <p
-        class="mx-auto mb-6 max-w-sm text-center text-sm text-teal-950/75 dark:text-teal-100/80"
+        class="mx-auto mb-6 max-w-sm text-center text-sm text-teal-950 dark:text-teal-100"
       >
         <strong>color-box</strong> is a set of functions that makes manipulating
         colors using JavaScript or TypeScript easy.
@@ -54,11 +54,11 @@
         class="flex w-full flex-col items-center justify-center gap-3 pb-2 sm:flex-row"
       >
         <a
-          class="flex items-center gap-2 rounded-full border border-teal-950/20 bg-white/30 px-4 py-2 text-sm text-teal-950 transition-all hover:bg-white/50 dark:border-white/20 dark:bg-black/20 dark:text-white"
+          class="flex items-center gap-2 rounded-full border border-teal-950/20 bg-white/30 px-4 py-2 text-sm text-teal-950 transition-all hover:bg-white/50 dark:border-white/20 dark:bg-black/20 dark:text-white dark:hover:bg-black/40"
           href="https://github.com/jgleman/color-box"
         >
           <img
-            class="h-4 w-4"
+            class="h-4 w-4 dark:invert"
             alt=""
             src="github-mark.svg"
             width="20"
@@ -67,10 +67,10 @@
           color-box on GitHub</a
         >
         <a
-          class="flex items-center gap-2 rounded-full border border-teal-950/20 bg-white/30 px-4 py-2 text-sm text-teal-950 transition-all hover:bg-white/50 dark:border-white/20 dark:bg-black/20 dark:text-white"
+          class="flex items-center gap-2 rounded-full border border-teal-950/20 bg-white/30 px-4 py-2 text-sm text-teal-950 transition-all hover:bg-white/50 dark:border-white/20 dark:bg-black/20 dark:text-white dark:hover:bg-black/40"
           href="https://jgleman.github.io/color-box/"
           ><img
-            class="h-4 w-4"
+            class="h-4 w-4 dark:invert"
             alt=""
             src="documentation.svg"
             width="20"
@@ -81,13 +81,15 @@
       </div>
     </header>
     <main class="my-10">
-      <div class="mx-2 my-6 overflow-auto md:mx-auto md:w-11/12 md:max-w-3xl">
+      <div class="mx-4 my-6 overflow-auto md:mx-auto md:w-11/12 md:max-w-3xl">
         <h2
           class="mb-3 text-xs font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400"
         >
           Features
         </h2>
-        <p class="leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p
+          class="max-w-[56ch] leading-relaxed text-pretty text-zinc-600 dark:text-zinc-400"
+        >
           <strong>color-box</strong> enables you to easily adjust, inspect, mix
           colors and more. It's modular and supports tree shaking - you only
           bundle what you use! TypeScript types are included and all functions
@@ -116,14 +118,14 @@ console.log(hexString(myDarkerColor));
       <div
         class="my-10 border-t border-zinc-200 bg-zinc-100 py-6 dark:border-zinc-700 dark:bg-zinc-800"
       >
-        <div class="mx-2 md:mx-auto md:w-11/12 md:max-w-3xl">
+        <div class="mx-4 md:mx-auto md:w-11/12 md:max-w-3xl">
           <h2
             class="text-xs font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400"
           >
             Live Demo
           </h2>
           <noscript>
-            <p class="mt-2 text-sm text-zinc-500">
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
               Live demo kind of requires JavaScript to be enabled, this is a
               JavaScript library after all.
             </p>

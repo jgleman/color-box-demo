@@ -15,14 +15,14 @@ function ColorSwatch({ color, label = "" }: ColorSwatchProps) {
       <div className="mb-2 w-full overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-600">
         <div className="dark:bg-zinc-900">
           <div
-            className="h-24 w-full overflow-hidden"
+            className="h-24 w-full overflow-hidden forced-color-adjust-none"
             style={{ background: hexString(color) }}
           ></div>
           <div className="relative">
             <p className="w-full whitespace-nowrap pl-2 font-mono text-sm leading-8 dark:text-zinc-200">
               {hexString(color) || "\xa0"}
             </p>
-            <div className="absolute right-0 bottom-0 mx-1 flex h-8 w-5 items-center">
+            <div className="absolute right-0 bottom-0 mx-1 flex h-8 w-5 items-center text-zinc-500 dark:text-zinc-400">
               <CopyToClipboard value={hexString(color)} />
             </div>
           </div>
@@ -30,7 +30,7 @@ function ColorSwatch({ color, label = "" }: ColorSwatchProps) {
             <p className="w-full whitespace-nowrap pl-2 font-mono text-xs leading-8 dark:text-zinc-300">
               {rgbString(color) || "\xa0"}
             </p>
-            <div className="absolute right-0 bottom-0 mx-1 flex h-8 w-5 items-center">
+            <div className="absolute right-0 bottom-0 mx-1 flex h-8 w-5 items-center text-zinc-500 dark:text-zinc-400">
               <CopyToClipboard value={rgbString(color)} />
             </div>
           </div>
@@ -38,7 +38,7 @@ function ColorSwatch({ color, label = "" }: ColorSwatchProps) {
             <p className="w-full whitespace-nowrap pl-2 font-mono text-xs leading-8 dark:text-zinc-300">
               {hslString(color) || "\xa0"}
             </p>
-            <div className="absolute right-0 bottom-0 mx-1 flex h-8 w-5 items-center">
+            <div className="absolute right-0 bottom-0 mx-1 flex h-8 w-5 items-center text-zinc-500 dark:text-zinc-400">
               <CopyToClipboard value={hslString(color)} />
             </div>
           </div>
