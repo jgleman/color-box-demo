@@ -11,6 +11,7 @@ import {
 } from "@jgleman/color-box";
 
 import CodeSample from "@components/CodeSample";
+import ColorField from "@components/ColorField";
 import ColorSwatch from "@components/ColorSwatch";
 
 /** Slider values for a color: hue in degrees, saturation and lightness as 0-100. */
@@ -49,29 +50,21 @@ function AdjustHSL() {
     ? setLightness(setSaturation(setHue(colorC, h), s), l)
     : new Color("");
 
-  const codeSample = `const color = new Color("${color}");\nconst newColor = setLightness(setSaturation(setHue(color, ${h}), ${s}), ${l});`;
+  const codeSample = `const color = new Color(${JSON.stringify(color)});\nconst newColor = setLightness(setSaturation(setHue(color, ${h}), ${s}), ${l});`;
 
   return (
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
-      <div className="mb-6 flex flex-col items-center justify-between sm:flex-row">
+      <div className="mb-6 flex flex-col items-center justify-between sm:flex-row sm:gap-4">
         <div className="w-full sm:w-52">
-          <p className="mb-4 text-zinc-700 sm:mx-auto sm:w-52 dark:text-zinc-300">
-            Adjust the various properties of a color, such as hue, saturation
-            and lightness:
-          </p>
-          <div className="mx-auto w-52">
-            <label
-              htmlFor="adjustcolor"
-              className="text-md uppercase text-zinc-700 dark:text-zinc-300"
-            >
-              Color
-            </label>
-            <input
+          <h3 className="mb-4 text-lg font-semibold text-balance text-zinc-800 dark:text-zinc-100">
+            Adjust hue, saturation, and lightness
+          </h3>
+          <div className="mx-auto w-52 sm:w-full">
+            <ColorField
               id="adjustcolor"
-              name="adjustcolor"
-              className="mb-2 w-full rounded border px-2 py-1.5 shadow-inner dark:border-zinc-600 dark:bg-zinc-700 dark:text-zinc-200"
+              label="Color"
               value={color}
-              onChange={(e) => setColorC(e.target.value)}
+              onChange={setColorC}
             />
           </div>
         </div>

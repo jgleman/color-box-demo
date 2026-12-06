@@ -4,6 +4,7 @@ import { Color, mix, contrast, isColorValid } from "@jgleman/color-box";
 
 import ColorSwatch from "@components/ColorSwatch";
 import CodeSample from "@components/CodeSample";
+import ColorField from "@components/ColorField";
 
 function MixColors() {
   const [colorInputA, setColorInputA] = useState("tomato");
@@ -22,12 +23,15 @@ function MixColors() {
   const colorMix =
     isColorValid(colorB) && isColorValid(colorA)
       ? mix(colorB, colorA, mixWeight)
-      : new Color(undefined);
+      : new Color("");
 
-  const codeSample = `const colorA = new Color("${colorInputA}");\nconst colorB = new Color("${colorInputB}");\nconst mixedColor = mix(colorB, colorA, ${mixWeight});`;
+  const codeSample = `const colorA = new Color(${JSON.stringify(colorInputA)});\nconst colorB = new Color(${JSON.stringify(colorInputB)});\nconst mixedColor = mix(colorB, colorA, ${mixWeight});`;
 
   return (
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
+      <h3 className="mb-2 text-lg font-semibold text-zinc-800 dark:text-zinc-100">
+        Mix colors
+      </h3>
       <p className="mx-auto w-full text-zinc-700 dark:text-zinc-300">
         Adjust the mix slider to see a demonstration of the{" "}
         <a
@@ -48,20 +52,13 @@ function MixColors() {
         </a>
         .
       </p>
-      <div className="mb-6 flex flex-col items-center justify-between sm:flex-row">
+      <div className="mb-6 flex flex-col items-center justify-between md:flex-row md:items-start">
         <div className="mb-2 flex w-52 flex-col items-center justify-between">
-          <label
-            htmlFor="color1"
-            className="text-md uppercase text-zinc-700 dark:text-zinc-300"
-          >
-            Color 1
-          </label>
-          <input
+          <ColorField
             id="color1"
-            name="color1"
-            className="mb-2 w-full rounded border px-2 py-1.5 shadow-inner dark:border-zinc-600 dark:bg-zinc-700 dark:text-zinc-200"
+            label="Color 1"
             value={colorInputA}
-            onChange={(e) => setColorInputA(e.target.value)}
+            onChange={setColorInputA}
           />
           <ColorSwatch color={colorA} />
         </div>
@@ -88,23 +85,16 @@ function MixColors() {
           <ColorSwatch color={colorMix} />
         </div>
         <div className="mb-2 flex w-52 flex-col items-center justify-between">
-          <label
-            htmlFor="color2"
-            className="text-md uppercase text-zinc-700 dark:text-zinc-300"
-          >
-            Color 2
-          </label>
-          <input
+          <ColorField
             id="color2"
-            name="color2"
-            className="mb-2 w-full rounded border px-2 py-1.5 shadow-inner dark:border-zinc-600 dark:bg-zinc-700 dark:text-zinc-200"
+            label="Color 2"
             value={colorInputB}
-            onChange={(e) => setColorInputB(e.target.value)}
+            onChange={setColorInputB}
           />
           <ColorSwatch color={colorB} />
         </div>
       </div>
-      <div className="mb-6 text-center">
+      <div className="mb-6 text-center text-zinc-700 dark:text-zinc-300">
         <p>
           Contrast Ratio between <span className="opacity-80">Color 1</span> and{" "}
           <span className="opacity-80">Color 2</span>:{" "}

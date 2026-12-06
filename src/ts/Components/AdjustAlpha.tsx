@@ -11,6 +11,7 @@ import {
 } from "@jgleman/color-box";
 
 import CodeSample from "@components/CodeSample";
+import ColorField from "@components/ColorField";
 
 function alphaPercent(color: Color): number {
   if (!isColorValid(color)) return 100;
@@ -38,61 +39,54 @@ function AdjustAlpha() {
     return new Color(textColor);
   }, [textColor]);
 
-  const codeSample = `const color = new Color("${textColor}");\nconst newColor = setAlpha(color, ${a}));`;
+  // With no valid background the preview sits on the card, so the theme's text
+  // color (undefined here) is the only one sure to be readable.
+  let previewTextColor: string | undefined;
+  if (isColorValid(bgColor)) {
+    previewTextColor = hexString(
+      isColorValid(txtColor) ? setAlpha(txtColor, a) : readableColor(bgColor),
+    );
+  }
+
+  const codeSample = `const color = new Color(${JSON.stringify(textColor)});\nconst newColor = setAlpha(color, ${a});`;
 
   return (
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
-      <p className="mx-auto mb-4 text-zinc-700 md:w-full dark:text-zinc-300">
-        Adjust the opacity (alpha) of a color.
-      </p>
+      <h3 className="mb-4 text-lg font-semibold text-zinc-800 dark:text-zinc-100">
+        Adjust opacity (alpha)
+      </h3>
       <div className="flex flex-row justify-between gap-4 max-[440px]:flex-col">
         <div className="mx-auto w-52 flex-none">
-          <label
-            htmlFor="txtcolor"
-            className="text-md uppercase text-zinc-700 dark:text-zinc-300"
-          >
-            Text Color
-          </label>
-          <input
+          <ColorField
             id="txtcolor"
-            name="txtcolor"
-            className="mb-2 w-full rounded border px-2 py-1.5 shadow-inner dark:border-zinc-600 dark:bg-zinc-700 dark:text-zinc-200"
+            label="Text Color"
             value={textColor}
-            onChange={(e) => updateTextColor(e.target.value)}
+            onChange={updateTextColor}
           />
-          <label
-            htmlFor="bgcolor"
-            className="text-md uppercase text-zinc-700 dark:text-zinc-300"
-          >
-            Background Color
-          </label>
-          <input
+          <ColorField
             id="bgcolor"
-            name="bgcolor"
-            className="mb-2 w-full rounded border px-2 py-1.5 shadow-inner dark:border-zinc-600 dark:bg-zinc-700 dark:text-zinc-200"
+            label="Background Color"
             value={backgroundColor}
-            onChange={(e) => setBackgroundColor(e.target.value)}
+            onChange={setBackgroundColor}
           />
         </div>
         <div className="mb-2 flex flex-1 flex-col items-center items-center justify-between">
           <div
-            className="mb-4 mt-6 w-52 rounded md:w-full"
+            className="mb-4 mt-6 w-52 rounded forced-color-adjust-none md:w-full"
             style={{ backgroundColor: hexString(bgColor) }}
           >
             <p
               style={{
-                color: isColorValid(txtColor)
-                  ? hexString(setAlpha(txtColor, a))
-                  : "#000000",
+                color: previewTextColor,
               }}
-              className="py-8 text-center text-2xl font-bold md:text-4xl"
+              className="py-8 text-center text-2xl font-bold text-zinc-900 md:text-4xl dark:text-zinc-200"
             >
               Alpha {a}%
             </p>
           </div>
           {isColorValid(bgColor) && (
             <div
-              className="mb-2 w-52 rounded px-3 py-2 font-mono text-sm md:w-full"
+              className="mb-2 w-52 rounded px-3 py-2 font-mono text-sm forced-color-adjust-none md:w-full"
               style={{
                 backgroundColor: hexString(bgColor),
                 color: hexString(readableColor(bgColor)),

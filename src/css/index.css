@@ -29,3 +29,9 @@
   padding: 0;
   border-radius: 0;
 }
+
+/* Prism's okaidia pink (#f92672) is 3.9:1 on the code background; AA needs 4.5:1.
+   The extra `code` selector outranks prism.css whatever order they load in. */
+code .token.property {
+  color: #ff6699;
+}

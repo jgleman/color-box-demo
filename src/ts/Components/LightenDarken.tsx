@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Color, lighten, darken, isColorValid } from "@jgleman/color-box";
 import ColorSwatch from "@components/ColorSwatch";
 import CodeSample from "@components/CodeSample";
+import ColorField from "@components/ColorField";
 
 function LightenDarken() {
   const [ldColor, setLdColor] = useState("#2dd4bf");
@@ -11,7 +12,7 @@ function LightenDarken() {
     return new Color(ldColor);
   }, [ldColor]);
 
-  const codeSample = `const color = new Color("${ldColor}");\nconst newColor = ${
+  const codeSample = `const color = new Color(${JSON.stringify(ldColor)});\nconst newColor = ${
     litDark < 0 ? "darken" : "lighten"
   }(color, ${Math.abs(litDark)});`;
 
@@ -19,23 +20,16 @@ function LightenDarken() {
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row">
         <div className="flex w-full items-center md:w-52">
-          <p className="mx-auto mb-4 w-full text-zinc-700 dark:text-zinc-300">
+          <h3 className="mb-4 w-full text-lg font-semibold text-balance text-zinc-800 dark:text-zinc-100">
             Make a color darker or lighter
-          </p>
+          </h3>
         </div>
         <div className="mx-auto flex w-52 flex-none flex-col justify-center gap-2">
-          <label
-            htmlFor="ldcolor"
-            className="text-md uppercase text-zinc-700 dark:text-zinc-300"
-          >
-            Color
-          </label>
-          <input
+          <ColorField
             id="ldcolor"
-            name="ldcolor"
-            className="mb-2 w-full rounded border px-2 py-1.5 shadow-inner dark:border-zinc-600 dark:bg-zinc-700 dark:text-zinc-200"
+            label="Color"
             value={ldColor}
-            onChange={(e) => setLdColor(e.target.value)}
+            onChange={setLdColor}
           />
           <div className="flex w-full flex-col items-center justify-center">
             <label
