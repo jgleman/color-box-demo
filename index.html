@@ -51,6 +51,14 @@
         colors using JavaScript or TypeScript easy.
       </p>
       <div
+        class="relative mx-2 mb-6 flex items-center gap-3 rounded-xl bg-code px-4 py-3 text-[#f8f8f2]"
+      >
+        <code id="install-command" class="font-mono text-xs sm:text-sm"
+          >npm install @jgleman/color-box</code
+        >
+        <span id="install-copy" class="h-5 w-5 flex-none text-zinc-400"></span>
+      </div>
+      <div
         class="flex w-full flex-col items-center justify-center gap-3 pb-2 sm:flex-row"
       >
         <a
@@ -105,7 +113,7 @@
           Example
         </h2>
         <pre
-          class="overflow-x-auto rounded-xl bg-[#272822] p-4"
+          class="overflow-x-auto rounded-xl bg-code p-4 dark:border dark:border-zinc-600"
         ><code class="language-js">
 import { Color, darken, hexString } from "@jgleman/color-box";
 

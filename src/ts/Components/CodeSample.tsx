@@ -19,7 +19,7 @@ function CodeSample({ code }: CodeSampleProps) {
   }, [code]);
 
   return (
-    <div className="relative mx-auto rounded-xl bg-[#272822] px-5 py-6 text-[#f8f8f2]">
+    <div className="relative mx-auto rounded-xl bg-code dark:border dark:border-zinc-600 px-5 py-6 text-[#f8f8f2]">
       <pre className="overflow-x-auto">
         <code
           ref={codeRef}
