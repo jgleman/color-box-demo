@@ -1,5 +1,3 @@
-// const [alphaP, setAlphaP] = useState(100);
-
 import { useState, useMemo } from "react";
 import {
   Color,
@@ -12,43 +10,51 @@ import {
 
 import CodeSample from "@components/CodeSample";
 import ColorField from "@components/ColorField";
-
-function alphaPercent(color: Color): number {
-  if (!isColorValid(color)) return 100;
-  const alpha = getAlpha(color);
-  return typeof alpha === "undefined" ? 100 : alpha * 100;
-}
+import { UNCHANGED_HINT, buildSample } from "@util/buildSample";
+import useColorInput from "@util/useColorInput";
 
 function AdjustAlpha() {
   const [backgroundColor, setBackgroundColor] = useState("#2dd4bf");
-  const [textColor, setTextColor] = useState("#000000");
-  const [a, setA] = useState(() => alphaPercent(new Color(textColor)));
-
-  // Sync the slider here rather than in an effect, so typing a color doesn't
-  // trigger a second render.
-  function updateTextColor(value: string): void {
-    setTextColor(value);
-    setA(alphaPercent(new Color(value)));
-  }
+  // Undefined until the slider moves, so a typed color keeps its exact alpha.
+  const [newAlpha, setNewAlpha] = useState<number | undefined>(60);
+  const {
+    input: textInput,
+    color: textColor,
+    isValid: isTextValid,
+    updateInput: updateTextInput,
+  } = useColorInput("#000000", () => setNewAlpha(undefined));
 
   const bgColor = useMemo(() => {
     return new Color(backgroundColor);
   }, [backgroundColor]);
+  const isBgValid = isColorValid(bgColor);
 
-  const txtColor = useMemo(() => {
-    return new Color(textColor);
-  }, [textColor]);
+  const alpha = newAlpha ?? Math.round((getAlpha(textColor) ?? 1) * 100);
+  const resultColor =
+    newAlpha === undefined ? textColor : setAlpha(textColor, newAlpha);
 
   // With no valid background the preview sits on the card, so the theme's text
   // color (undefined here) is the only one sure to be readable.
-  let previewTextColor: string | undefined;
-  if (isColorValid(bgColor)) {
-    previewTextColor = hexString(
-      isColorValid(txtColor) ? setAlpha(txtColor, a) : readableColor(bgColor),
-    );
+  let originalTextColor: string | undefined;
+  let resultTextColor: string | undefined;
+  if (isBgValid) {
+    const fallback = readableColor(bgColor);
+    originalTextColor = hexString(isTextValid ? textColor : fallback);
+    resultTextColor = hexString(isTextValid ? resultColor : fallback);
   }
 
-  const codeSample = `const color = new Color(${JSON.stringify(textColor)});\nconst newColor = setAlpha(color, ${a});`;
+  const codeSample = buildSample(
+    ["Color", "readableColor", ...(newAlpha === undefined ? [] : ["setAlpha"])],
+    [
+      `const background = new Color(${JSON.stringify(backgroundColor)});`,
+      `const readableText = readableColor(background);`,
+      "",
+      `const text = new Color(${JSON.stringify(textInput)});`,
+      newAlpha === undefined
+        ? UNCHANGED_HINT
+        : `const newText = setAlpha(text, ${newAlpha});`,
+    ],
+  );
 
   return (
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
@@ -60,8 +66,8 @@ function AdjustAlpha() {
           <ColorField
             id="txtcolor"
             label="Text Color"
-            value={textColor}
-            onChange={updateTextColor}
+            value={textInput}
+            onChange={updateTextInput}
           />
           <ColorField
             id="bgcolor"
@@ -75,16 +81,12 @@ function AdjustAlpha() {
             className="mb-4 mt-6 w-52 rounded forced-color-adjust-none md:w-full"
             style={{ backgroundColor: hexString(bgColor) }}
           >
-            <p
-              style={{
-                color: previewTextColor,
-              }}
-              className="py-8 text-center text-2xl font-bold text-zinc-900 md:text-4xl dark:text-zinc-200"
-            >
-              Alpha {a}%
-            </p>
+            <div className="flex flex-col flex-wrap items-center justify-center gap-x-8 py-6 text-2xl font-bold text-zinc-900 md:flex-row md:text-3xl dark:text-zinc-200">
+              <p style={{ color: originalTextColor }}>Original</p>
+              <p style={{ color: resultTextColor }}>Alpha {alpha}%</p>
+            </div>
           </div>
-          {isColorValid(bgColor) && (
+          {isBgValid && (
             <div
               className="mb-2 w-52 rounded px-3 py-2 font-mono text-sm forced-color-adjust-none md:w-full"
               style={{
@@ -107,15 +109,15 @@ function AdjustAlpha() {
               type="range"
               id="alpha"
               name="alpha"
-              value={a}
+              value={alpha}
               min="0"
               max="100"
-              onChange={(e) => setA(parseInt(e.target.value, 10))}
+              onChange={(e) => setNewAlpha(parseInt(e.target.value, 10))}
             />
           </div>
         </div>
       </div>
-      <CodeSample code={codeSample} />
+      <CodeSample code={codeSample} isRunnable={isTextValid && isBgValid} />
     </div>
   );
 }

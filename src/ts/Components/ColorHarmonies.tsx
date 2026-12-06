@@ -10,6 +10,7 @@ import {
 import ColorSwatch from "@components/ColorSwatch";
 import CodeSample from "@components/CodeSample";
 import ColorField from "@components/ColorField";
+import { buildSample } from "@util/buildSample";
 
 type HarmonyType = "analogous" | "triadic" | "splitComplement";
 
@@ -31,7 +32,13 @@ function ColorHarmonies() {
     ? harmonyFns[harmonyType](baseColor)
     : null;
 
-  const codeSample = `const color = new Color(${JSON.stringify(color)});\nconst [c1, c2, c3] = ${harmonyType}(color);`;
+  const codeSample = buildSample(
+    ["Color", harmonyType],
+    [
+      `const color = new Color(${JSON.stringify(color)});`,
+      `const [c1, c2, c3] = ${harmonyType}(color);`,
+    ],
+  );
 
   return (
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
@@ -79,7 +86,7 @@ function ColorHarmonies() {
           )}
         </div>
       </div>
-      <CodeSample code={codeSample} />
+      <CodeSample code={codeSample} isRunnable={isColorValid(baseColor)} />
     </div>
   );
 }

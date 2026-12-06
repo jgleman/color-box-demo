@@ -1,42 +1,45 @@
-import { useState, useMemo } from "react";
-import {
-  Color,
-  setRgb,
-  getRed,
-  getGreen,
-  getBlue,
-  isColorValid,
-} from "@jgleman/color-box";
+import { useState } from "react";
+import { Color, setRgb, getRed, getGreen, getBlue } from "@jgleman/color-box";
 
 import ColorSwatch from "@components/ColorSwatch";
 import CodeSample from "@components/CodeSample";
 import ColorField from "@components/ColorField";
+import { UNCHANGED_HINT, buildSample } from "@util/buildSample";
+import useColorInput from "@util/useColorInput";
+
+/** Only the channels whose slider has moved; the rest stay as typed. */
+interface RgbChanges {
+  r?: number;
+  g?: number;
+  b?: number;
+}
 
 function SetRgb() {
-  const [color, setColor] = useState("#336699");
-  const [r, setR] = useState(51);
-  const [g, setG] = useState(102);
-  const [b, setB] = useState(153);
+  const [changes, setChanges] = useState<RgbChanges>({ r: 200 });
+  const { input, color, isValid, updateInput } = useColorInput("#336699", () =>
+    setChanges({}),
+  );
 
-  const baseColor = useMemo(() => new Color(color), [color]);
+  const r = changes.r ?? Math.round(getRed(color));
+  const g = changes.g ?? Math.round(getGreen(color));
+  const b = changes.b ?? Math.round(getBlue(color));
 
-  // Sync the sliders here rather than in an effect, so typing a color doesn't
-  // trigger a second render.
-  function updateColor(value: string): void {
-    setColor(value);
-    const next = new Color(value);
-    if (!isColorValid(next)) return;
-    setR(getRed(next));
-    setG(getGreen(next));
-    setB(getBlue(next));
-  }
+  const changedChannels = (["r", "g", "b"] as const).filter(
+    (channel) => changes[channel] !== undefined,
+  );
+  const hasChanges = changedChannels.length > 0;
+  const resultColor = hasChanges ? setRgb(color, changes) : color;
 
-  const resultColor = useMemo(() => {
-    if (!isColorValid(baseColor)) return new Color("");
-    return setRgb(baseColor, { r, g, b });
-  }, [baseColor, r, g, b]);
-
-  const codeSample = `const color = new Color(${JSON.stringify(color)});\nconst newColor = setRgb(color, { r: ${r}, g: ${g}, b: ${b} });`;
+  const channelArgs = changedChannels
+    .map((channel) => `${channel}: ${changes[channel]}`)
+    .join(", ");
+  const colorLine = `const color = new Color(${JSON.stringify(input)});`;
+  const codeSample = hasChanges
+    ? buildSample(
+        ["Color", "setRgb"],
+        [colorLine, `const newColor = setRgb(color, { ${channelArgs} });`],
+      )
+    : buildSample(["Color"], [colorLine, UNCHANGED_HINT]);
 
   return (
     <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
@@ -48,8 +51,8 @@ function SetRgb() {
           <ColorField
             id="rgbcolor"
             label="Color"
-            value={color}
-            onChange={updateColor}
+            value={input}
+            onChange={updateInput}
           />
         </div>
         <div className="mb-2 flex w-52 flex-col justify-between">
@@ -67,7 +70,9 @@ function SetRgb() {
             value={r}
             min="0"
             max="255"
-            onChange={(e) => setR(parseInt(e.target.value, 10))}
+            onChange={(e) =>
+              setChanges({ ...changes, r: parseInt(e.target.value, 10) })
+            }
           />
           <label
             htmlFor="g"
@@ -83,7 +88,9 @@ function SetRgb() {
             value={g}
             min="0"
             max="255"
-            onChange={(e) => setG(parseInt(e.target.value, 10))}
+            onChange={(e) =>
+              setChanges({ ...changes, g: parseInt(e.target.value, 10) })
+            }
           />
           <label
             htmlFor="b"
@@ -99,12 +106,17 @@ function SetRgb() {
             value={b}
             min="0"
             max="255"
-            onChange={(e) => setB(parseInt(e.target.value, 10))}
+            onChange={(e) =>
+              setChanges({ ...changes, b: parseInt(e.target.value, 10) })
+            }
           />
         </div>
-        <ColorSwatch color={resultColor} />
+        <ColorSwatch
+          color={isValid ? resultColor : new Color("")}
+          original={isValid ? color : new Color("")}
+        />
       </div>
-      <CodeSample code={codeSample} />
+      <CodeSample code={codeSample} isRunnable={isValid} />
     </div>
   );
 }

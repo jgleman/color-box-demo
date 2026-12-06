@@ -1,0 +1,36 @@
+import { useState } from "react";
+import { Color, isColorValid } from "@jgleman/color-box";
+
+interface ColorInput {
+  /** The text as typed, valid or not. */
+  input: string;
+  /** The last valid color, so sliders keep their place during typing. */
+  color: Color;
+  isValid: boolean;
+  updateInput: (value: string) => void;
+}
+
+/**
+ * Tracks a typed color alongside the last valid one. `onNewColor` runs only when
+ * the valid color changes, so a typo that gets corrected doesn't trigger it.
+ */
+function useColorInput(initial: string, onNewColor: () => void): ColorInput {
+  const [input, setInput] = useState(initial);
+  const [validInput, setValidInput] = useState(initial);
+
+  function updateInput(value: string): void {
+    setInput(value);
+    if (value === validInput || !isColorValid(new Color(value))) return;
+    setValidInput(value);
+    onNewColor();
+  }
+
+  return {
+    input,
+    color: new Color(validInput),
+    isValid: input === validInput,
+    updateInput,
+  };
+}
+
+export default useColorInput;
