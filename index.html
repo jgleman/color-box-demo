@@ -4,10 +4,38 @@
     <meta charset="UTF-8" />
     <meta
       name="description"
-      content="color-box is date-fns for colors: small, typed functions that take a color and return a new one. Import only what you use."
+      content="color-box is a JavaScript and TypeScript library for working with colors: small, typed, immutable functions for every CSS Color 4 format, including wide-gamut colors. Import only what you use."
     />
     <link rel="icon" type="image/svg+xml" href="colorbox.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script data-theme-init>
+      // Runs before first paint so a saved theme never flashes the other one. Without a saved
+      // choice it follows the system, live. The key and attribute must match
+      // src/ts/Util/theme.ts (theme.test.ts checks).
+      (function () {
+        var KEY = "color-box-theme";
+        var ATTR = "data-theme";
+        var query = window.matchMedia("(prefers-color-scheme: dark)");
+        function stored() {
+          // Storage can throw in private modes; treat that as no saved choice.
+          try {
+            return localStorage.getItem(KEY);
+          } catch (e) {
+            return null;
+          }
+        }
+        function apply() {
+          var saved = stored();
+          var isSaved = saved === "light" || saved === "dark";
+          var theme = isSaved ? saved : query.matches ? "dark" : "light";
+          document.documentElement.setAttribute(ATTR, theme);
+        }
+        apply();
+        // Safari before 14 has only the older addListener.
+        if (query.addEventListener) query.addEventListener("change", apply);
+        else query.addListener(apply);
+      })();
+    </script>
     <title>color-box : jgleman.com</title>
     <script type="module" src="/src/ts/main.tsx" async></script>
     <script src="prism.js" defer></script>
@@ -20,161 +48,447 @@
       });
     </script>
   </head>
-  <body class="bg-zinc-50 dark:bg-zinc-900">
-    <header
-      class="flex w-full flex-col items-center justify-center bg-gradient-to-b from-teal-400 to-teal-500 py-12 dark:from-teal-700 dark:to-teal-800"
+  <body class="bg-paper font-sans text-ink antialiased">
+    <a
+      href="#example"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-12 focus:z-10 focus:bg-paper focus:px-3 focus:py-2"
+      >Skip to the demos</a
     >
-      <div class="mx-2 flex items-end gap-2">
-        <h1 class="w-full">
-          <img
-            alt="color-box"
-            src="colorbox-logo.svg"
-            class="max-h-[50px] w-auto"
-            width="366"
-            height="50"
-          />
-        </h1>
-      </div>
-      <p
-        class="mt-8 text-xl font-semibold tracking-tight text-teal-950 dark:text-teal-100"
-      >
-        date-fns for colors
-      </p>
-      <span
-        class="my-5 rounded-full bg-teal-950/10 px-3 py-1 font-mono text-xs text-teal-950 dark:bg-black/20 dark:text-white"
-        >v%COLOR_BOX_VERSION%</span
-      >
-      <p
-        class="mx-auto mb-6 max-w-sm text-balance text-center text-sm text-teal-950 dark:text-teal-100"
-      >
-        Small, typed functions that take a color and return a new one. Import
-        only what you use.
-      </p>
-      <div
-        data-install
-        class="relative mx-2 mb-6 flex items-center gap-3 rounded-xl bg-code px-4 py-3 text-[#f8f8f2]"
-      >
-        <code class="font-mono text-xs sm:text-sm"
-          >npm install @jgleman/color-box</code
-        >
-        <span class="h-5 w-5 flex-none text-zinc-400"></span>
-      </div>
-      <div
-        class="flex w-full flex-col items-center justify-center gap-3 pb-2 sm:flex-row"
-      >
-        <a
-          class="flex items-center gap-2 rounded-full border border-teal-950/20 bg-white/30 px-4 py-2 text-sm text-teal-950 transition-all hover:bg-white/50 dark:border-white/20 dark:bg-black/20 dark:text-white dark:hover:bg-black/40"
-          href="https://github.com/jgleman/color-box"
-        >
-          <img
-            class="h-4 w-4 dark:invert"
-            alt=""
-            src="github-mark.svg"
+    <header>
+      <!-- The control strip prints the page's own palette: process inks, the 11-step OKLCH
+           lightness ramp every neutral comes from, and the Display P3 primaries. -->
+      <div class="control-strip" aria-hidden="true">
+        <span class="strip-target"
+          ><svg
             width="20"
             height="20"
-          />
-          color-box on GitHub</a
-        >
-        <a
-          class="flex items-center gap-2 rounded-full border border-teal-950/20 bg-white/30 px-4 py-2 text-sm text-teal-950 transition-all hover:bg-white/50 dark:border-white/20 dark:bg-black/20 dark:text-white dark:hover:bg-black/40"
-          href="https://jgleman.github.io/color-box/"
-          ><img
-            class="h-4 w-4 dark:invert"
-            alt=""
-            src="documentation.svg"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.25"
+          >
+            <circle cx="10" cy="10" r="6" />
+            <circle cx="10" cy="10" r="2.5" />
+            <path d="M10 0v20M0 10h20" /></svg
+        ></span>
+        <span class="bg-[#00a0e0]"></span>
+        <span class="bg-[#e6007e]"></span>
+        <span class="bg-[#ffed00]"></span>
+        <span class="bg-zone-0"></span>
+        <span class="strip-label">L</span>
+        <span class="bg-zone-0"></span>
+        <span class="bg-zone-1"></span>
+        <span class="bg-zone-2"></span>
+        <span class="bg-zone-3"></span>
+        <span class="bg-zone-4"></span>
+        <span class="bg-zone-5"></span>
+        <span class="bg-zone-6"></span>
+        <span class="bg-zone-7"></span>
+        <span class="bg-zone-8"></span>
+        <span class="bg-zone-9"></span>
+        <span class="bg-zone-10"></span>
+        <span class="strip-label">P3</span>
+        <span class="bg-[color(display-p3_1_0_0)]"></span>
+        <span class="bg-[color(display-p3_0_1_0)]"></span>
+        <span class="bg-[color(display-p3_0_0_1)]"></span>
+        <span class="strip-target"
+          ><svg
             width="20"
             height="20"
-          />
-          Documentation</a
-        >
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.25"
+          >
+            <circle cx="10" cy="10" r="6" />
+            <circle cx="10" cy="10" r="2.5" />
+            <path d="M10 0v20M0 10h20" /></svg
+        ></span>
+      </div>
+      <div
+        class="grid gap-8 border-b border-rule px-5 py-8 md:px-12 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:py-10"
+      >
+        <div>
+          <h1>
+            <!-- The dark file is the same artwork with the black wordmark in paper white
+                 (#f5f6f4); the colored mark is unchanged. The theme, not the system, picks
+                 which shows, so the toggle switches it too. -->
+            <img
+              alt="color-box"
+              src="colorbox-logo.svg"
+              class="logo-light h-11 w-auto md:h-14 lg:h-16"
+              width="366"
+              height="50"
+            />
+            <img
+              alt="color-box"
+              src="colorbox-logo-dark.svg"
+              class="logo-dark h-11 w-auto md:h-14 lg:h-16"
+              width="366"
+              height="50"
+            />
+          </h1>
+          <p class="mt-6 text-xl font-semibold text-pretty">
+            A JavaScript and TypeScript library for working with colors.
+          </p>
+          <p class="mt-2 max-w-[52ch] text-pretty text-ink-soft">
+            Small, typed, immutable functions. Every CSS Color 4 format,
+            wide-gamut colors, and perceptual OKLCH adjustments. Import only
+            what you use.
+          </p>
+          <p class="mt-2 text-ink-soft">
+            Like
+            <a class="text-accent underline" href="https://date-fns.org/"
+              >date-fns</a
+            >, but for colors.
+          </p>
+        </div>
+        <!-- On wide screens the theme button sits top right, apart from the version and install
+             group at the bottom; on phones it follows the links. -->
+        <div class="flex flex-col gap-3 lg:items-end lg:self-stretch">
+          <span
+            data-theme-toggle
+            class="order-last self-start lg:order-first lg:mb-auto lg:self-end"
+          ></span>
+          <span
+            class="self-start border border-rule px-2 py-0.5 font-mono text-xs tabular-nums lg:self-end"
+            >v%COLOR_BOX_VERSION%</span
+          >
+          <div
+            data-install
+            class="flex items-center justify-between gap-4 bg-code px-4 py-3 text-zone-10"
+          >
+            <code class="font-mono text-sm"
+              >npm install @jgleman/color-box</code
+            >
+            <span class="h-5 w-5 flex-none text-zone-7"></span>
+          </div>
+          <p class="flex gap-5 text-sm">
+            <a
+              class="text-accent underline"
+              href="https://jgleman.github.io/color-box/"
+              >Documentation</a
+            >
+            <a
+              class="text-accent underline"
+              href="https://github.com/jgleman/color-box"
+              >Source on GitHub</a
+            >
+          </p>
+        </div>
       </div>
     </header>
-    <main class="my-10">
-      <div class="mx-4 my-6 overflow-auto md:mx-auto md:w-11/12 md:max-w-3xl">
-        <h2
-          class="mb-3 text-xs font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400"
-        >
-          Features
-        </h2>
-        <p
-          class="max-w-[56ch] leading-relaxed text-pretty text-zinc-600 dark:text-zinc-400"
-        >
-          <strong>color-box</strong> enables you to easily adjust, inspect, mix
-          colors and more. It's modular and supports tree shaking - you only
-          bundle what you use! TypeScript types are included and all functions
-          are immutable, always returning a new Color object.
-        </p>
-      </div>
-      <div
-        class="mx-2 my-4 overflow-auto rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl dark:border-zinc-700 dark:bg-zinc-800"
+    <div class="lg:grid lg:grid-cols-[17rem_1fr]">
+      <nav
+        aria-label="Plates"
+        class="border-b border-rule px-5 py-4 md:px-12 lg:border-r lg:border-b-0 lg:py-8 lg:pr-4"
       >
-        <h2
-          class="mb-3 text-xs font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400"
-        >
-          Example
-        </h2>
-        <pre
-          class="overflow-x-auto rounded-xl bg-code p-4 dark:border dark:border-zinc-600"
-        ><code class="language-js">
-import { Color, darken, hexString } from "@jgleman/color-box";
+        <div class="lg:sticky lg:top-8">
+          <p
+            class="mb-3 font-mono text-xs font-semibold tracking-[0.12em] text-ink-soft"
+          >
+            PLATES
+          </p>
+          <div id="plate-rail">
+            <ol class="plate-rail">
+              <li>
+                <a href="#example"
+                  ><span class="plate-rail-number">00</span>Example</a
+                >
+              </li>
+              <li>
+                <a href="#install"
+                  ><span class="plate-rail-number"></span>Install</a
+                >
+              </li>
+            </ol>
+          </div>
+        </div>
+      </nav>
+      <main class="min-w-0 px-5 py-10 md:px-12 lg:py-8">
+        <section id="example" class="max-w-4xl">
+          <div class="plate-opener">
+            <span class="plate-number" aria-hidden="true">00</span>
+            <h2>Example</h2>
+          </div>
+          <div>
+            <div class="plate min-w-0">
+              <span class="crop"></span>
+              <pre
+                class="overflow-x-auto p-5 text-sm"
+              ><code class="language-js">
+import { Color, darken, formatColor, toGamut } from "@jgleman/color-box";
 
-const myColor = new Color("#336699");
-const myDarkerColor = darken(myColor, 20);
-console.log(hexString(myDarkerColor));
-// #1a334d
+const green = new Color("oklch(0.7 0.2 150)");
+const darker = darken(green, 20);
+
+console.log(formatColor(darker)); // → oklch(0.5 0.2 150)
+console.log(formatColor(toGamut(darker, "srgb"))); // → rgb(0 123.6137 37.28752)
       </code></pre>
-      </div>
-      <div
-        class="my-10 border-t border-zinc-200 bg-zinc-100 py-6 dark:border-zinc-700 dark:bg-zinc-800"
-      >
-        <div class="mx-4 md:mx-auto md:w-11/12 md:max-w-3xl">
-          <h2
-            class="text-xs font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400"
-          >
-            Live Demo
+            </div>
+          </div>
+          <div class="annotated mt-10">
+            <div class="annotated-layout">
+              <div class="annotated-text space-y-4 leading-relaxed text-pretty">
+                <p>
+                  <code class="font-mono text-[0.9em]">darken</code> works in
+                  OKLCH: it lowers lightness by 0.2 and leaves chroma and hue
+                  alone. The darker green is outside sRGB, so
+                  <code class="font-mono text-[0.9em]">toGamut</code> brings it
+                  in, mostly by lowering chroma, to
+                  <code class="font-mono text-[0.9em]"
+                    >oklch(0.509 0.155 146)</code
+                  >.
+                </p>
+                <p class="text-ink-soft">
+                  Functions that return a color always return a new Color object
+                  and leave the input unchanged. TypeScript types are included
+                  and it supports tree shaking, so you only bundle what you use.
+                </p>
+                <figure class="mt-6 max-w-xs">
+                  <div
+                    class="h-28 border border-rule bg-[rgb(0_123.6137_37.28752)] forced-color-adjust-none"
+                  ></div>
+                  <figcaption
+                    class="border border-t-0 border-rule px-3 py-2 font-mono text-xs leading-relaxed tabular-nums"
+                  >
+                    toGamut result<br />#007c25
+                  </figcaption>
+                </figure>
+              </div>
+              <aside class="margin-notes" aria-label="Terms used here">
+                <dl>
+                  <div>
+                    <dt><a href="#glossary-oklch">OKLCH</a></dt>
+                    <dd>
+                      Oklab written as lightness, chroma and hue. A good space
+                      for choosing and adjusting colors: change one of the three
+                      on its own and the result stays predictable.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-lightness">Lightness</a></dt>
+                    <dd>
+                      How light or dark a color is. In OKLCH it runs from 0
+                      (black) to 1 (white) and is designed to match how light
+                      the color looks.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-chroma">Chroma</a></dt>
+                    <dd>
+                      Roughly, the amount of color: 0 is a gray and larger is
+                      more vivid. It has no fixed maximum.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-hue">Hue</a></dt>
+                    <dd>
+                      Which family a color belongs to, such as red, yellow or
+                      blue, given as an angle around a color wheel from 0 to 360
+                      degrees. The same angle is a different hue in different
+                      spaces.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-srgb">sRGB</a></dt>
+                    <dd>
+                      The web&#x27;s original color space. Hex, rgb(), hsl(),
+                      hwb() and named colors all describe sRGB colors.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-gamut">Gamut</a></dt>
+                    <dd>
+                      The range of colors a color space, or a screen, can show.
+                      A color outside a screen&#x27;s gamut can only be shown as
+                      an approximation.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-gamut-mapping">Gamut mapping</a></dt>
+                    <dd>
+                      Turning a color outside a gamut into one inside it with
+                      the least noticeable change. CSS Color 4's methods do it
+                      mostly by lowering chroma.
+                    </dd>
+                  </div>
+                </dl>
+              </aside>
+            </div>
+          </div>
+          <div class="annotated mt-12 border-t border-rule pt-6">
+            <div class="annotated-layout">
+              <div class="annotated-text">
+                <h2 class="font-display text-xl font-extrabold uppercase">
+                  What's new in 3.0
+                </h2>
+                <ul
+                  class="mt-4 divide-y divide-rule-soft leading-relaxed text-pretty"
+                >
+                  <li class="py-2">
+                    Every CSS Color 4 syntax:
+                    <code class="font-mono text-[0.9em]">rgb()</code>,
+                    <code class="font-mono text-[0.9em]">hsl()</code>,
+                    <code class="font-mono text-[0.9em]">hwb()</code>,
+                    <code class="font-mono text-[0.9em]">lab()</code>,
+                    <code class="font-mono text-[0.9em]">lch()</code>,
+                    <code class="font-mono text-[0.9em]">oklab()</code>,
+                    <code class="font-mono text-[0.9em]">oklch()</code> and
+                    <code class="font-mono text-[0.9em]">color()</code>.
+                  </li>
+                  <li class="py-2">
+                    Wide-gamut colors such as Display P3 and Rec. 2020, kept
+                    exactly in their own space, with gamut checks and CSS gamut
+                    mapping.
+                  </li>
+                  <li class="py-2">
+                    Perceptual changes: lighten, darken, saturate and the
+                    harmonies work in OKLCH, and mix defaults to oklab.
+                  </li>
+                  <li class="py-2">
+                    Read or set any channel in any color space.
+                  </li>
+                  <li class="py-2">
+                    A clean break from 2.x: see the
+                    <a
+                      class="text-accent underline"
+                      href="https://github.com/jgleman/color-box/blob/main/CHANGELOG.md#300"
+                      >migration notes</a
+                    >.
+                  </li>
+                </ul>
+              </div>
+              <aside class="margin-notes" aria-label="Terms used here">
+                <dl>
+                  <div>
+                    <dt><a href="#glossary-hsl">HSL</a></dt>
+                    <dd>
+                      sRGB rearranged into hue, saturation and lightness. Easy
+                      to read, but its lightness doesn&#x27;t match how light
+                      colors look.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-hwb">HWB</a></dt>
+                    <dd>
+                      sRGB rearranged into a hue plus how much white and how
+                      much black to mix in.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-lab">CIE Lab</a></dt>
+                    <dd>
+                      A space of lightness plus two axes, a (green to red) and b
+                      (blue to yellow), designed so equal distances look like
+                      roughly equal differences.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-lch">LCH</a></dt>
+                    <dd>
+                      CIE Lab written as lightness, chroma and hue instead of a
+                      and b.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-oklab">Oklab</a></dt>
+                    <dd>
+                      A newer Lab-style space that predicts hue more evenly than
+                      CIE Lab, especially for blues.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-wide-gamut">Wide gamut</a></dt>
+                    <dd>
+                      Holding more colors than sRGB, as Display P3 and Rec. 2020
+                      do.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-display-p3">Display P3</a></dt>
+                    <dd>
+                      A color space with more vivid reds and greens than sRGB,
+                      close to what the screens of many recent phones, laptops
+                      and monitors can show.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-rec2020">Rec. 2020</a></dt>
+                    <dd>
+                      A color space made for ultra-HD video. Its gamut is larger
+                      than Display P3&#x27;s in most directions, and no current
+                      screen can show all of it.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-perceptual">Perceptual</a></dt>
+                    <dd>
+                      Built around how people see color rather than how screens
+                      make it, so equal changes in the numbers look like roughly
+                      equal changes in the color.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-channel">Channel</a></dt>
+                    <dd>
+                      One of the numbers that make up a color, such as the red
+                      in rgb() or the hue in oklch(). Most spaces have three,
+                      plus alpha.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt><a href="#glossary-color-space">Color space</a></dt>
+                    <dd>
+                      A system for writing colors as numbers. The same color can
+                      be written in many spaces, the way one distance can be
+                      written in miles or kilometers.
+                    </dd>
+                  </div>
+                </dl>
+              </aside>
+            </div>
+          </div>
+        </section>
+        <noscript>
+          <p class="mt-16 max-w-[68ch] border border-rule p-4">
+            The live demos need JavaScript; this is a JavaScript library after
+            all.
+          </p>
+        </noscript>
+        <div id="root"></div>
+        <section id="install" class="mt-20 max-w-4xl border-t border-rule pt-8">
+          <h2 class="font-display text-3xl font-extrabold uppercase">
+            Install color-box
           </h2>
-          <noscript>
-            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
-              Live demo kind of requires JavaScript to be enabled, this is a
-              JavaScript library after all.
-            </p>
-          </noscript>
-        </div>
-      </div>
-      <div id="root"></div>
-      <div
-        class="mx-4 my-16 flex flex-col items-center gap-6 text-center md:mx-auto md:w-11/12 md:max-w-3xl"
-      >
-        <h2 class="text-2xl font-semibold text-zinc-800 dark:text-zinc-100">
-          Install color-box
-        </h2>
-        <div
-          data-install
-          class="relative flex items-center gap-3 rounded-xl bg-code px-4 py-3 text-[#f8f8f2] dark:border dark:border-zinc-600"
-        >
-          <code class="font-mono text-xs sm:text-sm"
-            >npm install @jgleman/color-box</code
+          <div
+            data-install
+            class="mt-5 flex max-w-md items-center justify-between gap-4 bg-code px-4 py-3 text-zone-10"
           >
-          <span class="h-5 w-5 flex-none text-zinc-400"></span>
-        </div>
-        <p class="text-pretty text-zinc-600 dark:text-zinc-400">
-          See
-          <a
-            class="text-teal-700 underline underline-offset-2 hover:text-teal-900 dark:text-teal-400 dark:hover:text-teal-300"
-            href="https://jgleman.github.io/color-box/"
-            >the documentation</a
-          >
-          for a complete list of available functions, or
-          <a
-            class="text-teal-700 underline underline-offset-2 hover:text-teal-900 dark:text-teal-400 dark:hover:text-teal-300"
-            href="https://github.com/jgleman/color-box"
-            >view the source on GitHub</a
-          >. MIT licensed.
-        </p>
-      </div>
-    </main>
+            <code class="font-mono text-sm"
+              >npm install @jgleman/color-box</code
+            >
+            <span class="h-5 w-5 flex-none text-zone-7"></span>
+          </div>
+          <p class="mt-5 max-w-[68ch] leading-relaxed text-pretty">
+            See
+            <a
+              class="text-accent underline"
+              href="https://jgleman.github.io/color-box/"
+              >the documentation</a
+            >
+            for every function, or
+            <a
+              class="text-accent underline"
+              href="https://github.com/jgleman/color-box"
+              >view the source on GitHub</a
+            >. MIT licensed.
+          </p>
+        </section>
+      </main>
+    </div>
     <footer
-      class="flex flex-col items-center justify-between gap-4 bg-zinc-900 p-6 text-sm text-zinc-400 sm:flex-row"
+      class="flex flex-col gap-4 border-t border-rule px-5 py-6 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between md:px-12"
     >
       <p class="flex items-center gap-2">
         <a href="https://jgleman.com"
@@ -188,9 +502,9 @@ console.log(hexString(myDarkerColor));
       </p>
       <p>
         <a
-          class="underline underline-offset-2 transition-colors hover:text-white"
+          class="underline hover:text-ink"
           href="https://github.com/jgleman/color-box-demo"
-          >color-box Demo on GitHub</a
+          >color-box demo on GitHub</a
         >
       </p>
     </footer>

@@ -1,124 +1,122 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import {
-  Color,
-  hexString,
-  getAlpha,
-  setAlpha,
+  contrast,
+  formatColor,
   readableColor,
-  isColorValid,
+  setAlpha,
 } from "@jgleman/color-box";
 
 import CodeSample from "@components/CodeSample";
+import PlateOpener from "@components/PlateOpener";
+import AnnotatedText from "@components/AnnotatedText";
 import ColorField from "@components/ColorField";
-import { UNCHANGED_HINT, buildSample } from "@util/buildSample";
+import { buildAlphaSample } from "./alphaSample";
+import { CONTRAST_DIGITS } from "@util/buildSample";
+import { functionDocsUrl } from "@util/docsLinks";
+import { LINK_CLASSES } from "@util/linkClasses";
 import useColorInput from "@util/useColorInput";
 
+// A checkerboard behind the preview, so transparency is visible.
+const CHECKERBOARD =
+  "repeating-conic-gradient(#d4d4d8 0 25%, #ffffff 0 50%) 0 0 / 16px 16px";
+
+/** Alpha with setAlpha, and a readable text color with readableColor. */
 function AdjustAlpha() {
-  const [backgroundColor, setBackgroundColor] = useState("#2dd4bf");
-  // Undefined until the slider moves, so a typed color keeps its exact alpha.
-  const [newAlpha, setNewAlpha] = useState<number | undefined>(60);
-  const {
-    input: textInput,
-    color: textColor,
-    isValid: isTextValid,
-    updateInput: updateTextInput,
-  } = useColorInput("#000000", () => setNewAlpha(undefined));
+  const [alpha, setAlphaValue] = useState(0.5);
+  const { input, validInput, color, isValid, updateInput } =
+    useColorInput("#336699");
 
-  const bgColor = useMemo(() => {
-    return new Color(backgroundColor);
-  }, [backgroundColor]);
-  const isBgValid = isColorValid(bgColor);
-
-  const alpha = newAlpha ?? Math.round((getAlpha(textColor) ?? 1) * 100);
-  const resultColor =
-    newAlpha === undefined ? textColor : setAlpha(textColor, newAlpha);
-
-  // With no valid background the preview sits on the card, so the theme's text
-  // color (undefined here) is the only one sure to be readable.
-  let originalTextColor: string | undefined;
-  let resultTextColor: string | undefined;
-  if (isBgValid) {
-    const fallback = readableColor(bgColor);
-    originalTextColor = hexString(isTextValid ? textColor : fallback);
-    resultTextColor = hexString(isTextValid ? resultColor : fallback);
-  }
-
-  const codeSample = buildSample(
-    ["Color", "readableColor", ...(newAlpha === undefined ? [] : ["setAlpha"])],
-    [
-      `const background = new Color(${JSON.stringify(backgroundColor)});`,
-      `const readableText = readableColor(background);`,
-      "",
-      `const text = new Color(${JSON.stringify(textInput)});`,
-      newAlpha === undefined
-        ? UNCHANGED_HINT
-        : `const newText = setAlpha(text, ${newAlpha});`,
-    ],
-  );
+  const translucent = setAlpha(color, alpha);
+  const text = readableColor(color);
+  const ratio = contrast(color, text).toFixed(CONTRAST_DIGITS);
 
   return (
-    <div className="mx-2 my-4 rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm md:mx-auto md:w-11/12 md:max-w-3xl md:p-8 dark:border-zinc-700 dark:bg-zinc-800">
-      <h3 className="mb-4 text-lg font-semibold text-zinc-800 dark:text-zinc-100">
-        Adjust opacity (alpha)
-      </h3>
-      <div className="flex flex-row justify-between gap-4 max-[440px]:flex-col">
-        <div className="mx-auto w-52 flex-none">
-          <ColorField
-            id="txtcolor"
-            label="Text Color"
-            value={textInput}
-            onChange={updateTextInput}
-          />
-          <ColorField
-            id="bgcolor"
-            label="Background Color"
-            value={backgroundColor}
-            onChange={setBackgroundColor}
-          />
-        </div>
-        <div className="mb-2 flex flex-1 flex-col items-center items-center justify-between">
-          <div
-            className="mb-4 mt-6 w-52 rounded forced-color-adjust-none md:w-full"
-            style={{ backgroundColor: hexString(bgColor) }}
-          >
-            <div className="flex flex-col flex-wrap items-center justify-center gap-x-8 py-6 text-2xl font-bold text-zinc-900 md:flex-row md:text-3xl dark:text-zinc-200">
-              <p style={{ color: originalTextColor }}>Original</p>
-              <p style={{ color: resultTextColor }}>Alpha {alpha}%</p>
+    <section id="alpha" className="mt-20 max-w-5xl">
+      <PlateOpener id="alpha" />
+      <AnnotatedText
+        terms={["alpha", "contrast-ratio"]}
+        after={
+          <>
+            <div className="mb-6 flex flex-col gap-8 sm:flex-row sm:items-start">
+              <div className="w-full sm:w-52">
+                <ColorField
+                  id="alpha-color"
+                  label="Color"
+                  value={input}
+                  onChange={updateInput}
+                />
+                <label
+                  htmlFor="alpha-value"
+                  className="mb-1 block text-sm font-semibold"
+                >
+                  Alpha{" "}
+                  <span className="text-sm normal-case opacity-80">
+                    ({alpha})
+                  </span>
+                </label>
+                <input
+                  className="mb-2 h-[38px] w-full"
+                  type="range"
+                  id="alpha-value"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value={alpha}
+                  onChange={(e) => setAlphaValue(Number(e.target.value))}
+                />
+              </div>
+              <div className="w-full sm:w-72">
+                <div
+                  className="border border-rule forced-color-adjust-none"
+                  style={{ background: CHECKERBOARD }}
+                >
+                  <p
+                    className="p-6 text-lg font-semibold"
+                    style={{
+                      background: formatColor(translucent),
+                      color: formatColor(text),
+                    }}
+                  >
+                    Sample text
+                  </p>
+                </div>
+                <p role="status" className="sr-only">
+                  {`Result: ${formatColor(translucent)}`}
+                </p>
+                <p className="mt-2 text-sm" aria-live="polite">
+                  Text color: <code>{formatColor(text)}</code>, contrast with
+                  the opaque color <strong>{ratio}:1</strong>
+                </p>
+              </div>
             </div>
-          </div>
-          {isBgValid && (
-            <div
-              className="mb-2 w-52 rounded px-3 py-2 font-mono text-sm forced-color-adjust-none md:w-full"
-              style={{
-                backgroundColor: hexString(bgColor),
-                color: hexString(readableColor(bgColor)),
-              }}
-            >
-              readableColor: {hexString(readableColor(bgColor))}
+            <div className="mt-8">
+              <CodeSample
+                code={buildAlphaSample(validInput, color, alpha)}
+                isRunnable={isValid}
+              />
             </div>
-          )}
-          <div className="flex w-52 flex-col items-center justify-center">
-            <label
-              htmlFor="alpha"
-              className="text-md uppercase text-zinc-700 dark:text-zinc-300"
-            >
-              Alpha
-            </label>
-            <input
-              className="mb-2 w-full px-2 py-1.5"
-              type="range"
-              id="alpha"
-              name="alpha"
-              value={alpha}
-              min="0"
-              max="100"
-              onChange={(e) => setNewAlpha(parseInt(e.target.value, 10))}
-            />
-          </div>
-        </div>
-      </div>
-      <CodeSample code={codeSample} isRunnable={isTextValid && isBgValid} />
-    </div>
+          </>
+        }
+      >
+        <p className="leading-relaxed text-pretty">
+          <a className={LINK_CLASSES} href={functionDocsUrl("setAlpha")}>
+            setAlpha
+          </a>{" "}
+          takes a number from 0 to 1, or a percentage string such as{" "}
+          <code>&quot;50%&quot;</code>.{" "}
+          <a className={LINK_CLASSES} href={functionDocsUrl("readableColor")}>
+            readableColor
+          </a>{" "}
+          picks black or white, whichever has more WCAG 2 contrast with the
+          color. It and{" "}
+          <a className={LINK_CLASSES} href={functionDocsUrl("contrast")}>
+            contrast
+          </a>{" "}
+          ignore alpha: they describe the opaque color, so over a translucent
+          background, check the contrast of what actually shows through.
+        </p>
+      </AnnotatedText>
+    </section>
   );
 }
 

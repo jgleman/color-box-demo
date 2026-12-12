@@ -21,21 +21,24 @@ function CodeSample({ code, isRunnable }: CodeSampleProps) {
   }, [code]);
 
   return (
-    <div className="relative mx-auto rounded-xl bg-code dark:border dark:border-zinc-600 px-5 py-6 text-[#f8f8f2]">
-      <pre className="overflow-x-auto">
-        <code
-          ref={codeRef}
-          className="language-js"
-          style={{ whiteSpace: "pre-wrap", overflowWrap: "break-word" }}
-        />
-      </pre>
-      <div className="absolute right-1 bottom-1 flex items-center gap-2 text-zinc-400">
-        {isRunnable ? null : (
-          <p className="text-xs text-zinc-300">
-            Enter a valid color to copy this code.
-          </p>
-        )}
-        <CopyToClipboard label="code sample" value={isRunnable ? code : ""} />
+    <div className="plate">
+      <span className="crop" />
+      <div className="relative bg-code">
+        <pre className="overflow-x-auto p-5 pb-10 text-sm">
+          <code
+            ref={codeRef}
+            className="language-js"
+            style={{ whiteSpace: "pre-wrap", overflowWrap: "break-word" }}
+          />
+        </pre>
+        <div className="absolute right-3 bottom-3 flex items-center gap-2 text-zone-7">
+          {isRunnable ? null : (
+            <p className="text-xs text-zone-8">
+              Enter a valid color to copy this code.
+            </p>
+          )}
+          <CopyToClipboard label="code sample" value={isRunnable ? code : ""} />
+        </div>
       </div>
     </div>
   );

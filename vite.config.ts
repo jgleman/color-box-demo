@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import * as path from "path";
 import { readFileSync } from "fs";
@@ -23,6 +24,9 @@ export default defineConfig({
     },
   ],
   base: "/color-box",
+  test: {
+    include: ["src/**/*.test.{ts,tsx}"],
+  },
   resolve: {
     alias: [
       { find: "@", replacement: path.resolve(projectDir, "src") },

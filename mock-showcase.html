@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Design mock for the two-page plan, task 4. Dev server only; not a build entry. Delete once
+     tasks 8 and 16 build the real pages. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="colorbox.svg" />
+    <script data-theme-init>
+      // Runs before first paint so a saved theme never flashes the other one. Without a saved
+      // choice it follows the system, live. The key and attribute must match
+      // src/ts/Util/theme.ts (theme.test.ts checks).
+      (function () {
+        var KEY = "color-box-theme";
+        var ATTR = "data-theme";
+        var query = window.matchMedia("(prefers-color-scheme: dark)");
+        function stored() {
+          // Storage can throw in private modes; treat that as no saved choice.
+          try {
+            return localStorage.getItem(KEY);
+          } catch (e) {
+            return null;
+          }
+        }
+        function apply() {
+          var saved = stored();
+          var isSaved = saved === "light" || saved === "dark";
+          var theme = isSaved ? saved : query.matches ? "dark" : "light";
+          document.documentElement.setAttribute(ATTR, theme);
+        }
+        apply();
+        // Safari before 14 has only the older addListener.
+        if (query.addEventListener) query.addEventListener("change", apply);
+        else query.addListener(apply);
+      })();
+    </script>
+    <title>Mock: Showcase : color-box</title>
+    <script src="prism.js" defer></script>
+    <link href="prism.css" rel="stylesheet" type="text/css" />
+    <script type="module" src="/src/ts/designMock/showcase.tsx"></script>
+  </head>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,5 +1,60 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-600-latin-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-600-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-800-latin-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-condensed-800-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Press Check. Every neutral is one step of an 11-step OKLCH lightness ramp (L = 0.15 to 0.97,
+ * with a trace of green so the top step is the direction's press-sheet white, #f5f6f4), the
+ * same ramp the masthead's control strip prints. Magenta is the only accent and is reserved for
+ * wayfinding: links, focus and the current plate. Everything else that needs to signal state
+ * does it with rules, ticks, outlines and drawn marks, so the colors the demos produce are the
+ * only other color on the page.
+ */
 @theme {
   --font-sans:
     -apple-system, BlinkMacSystemFont, "avenir next", avenir, "segoe ui",
@@ -7,19 +62,98 @@
     sans-serif;
   --font-mono:
     Menlo, Consolas, Monaco, "Liberation Mono", "Lucida Console", monospace;
-  --color-code: #272822;
+  --font-display:
+    "Barlow Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
+
+  --color-zone-0: oklch(0.15 0.003 128);
+  --color-zone-1: oklch(0.232 0.003 128);
+  --color-zone-2: oklch(0.314 0.003 128);
+  --color-zone-3: oklch(0.396 0.003 128);
+  --color-zone-4: oklch(0.478 0.003 128);
+  --color-zone-5: oklch(0.56 0.003 128);
+  --color-zone-6: oklch(0.642 0.003 128);
+  --color-zone-7: oklch(0.724 0.003 128);
+  --color-zone-8: oklch(0.806 0.003 128);
+  --color-zone-9: oklch(0.888 0.003 128);
+  --color-zone-10: oklch(0.97 0.003 128);
+
+  /* Semantic roles; the dark viewing booth below remaps them. */
+  --color-paper: var(--color-zone-10);
+  --color-ink: var(--color-zone-0);
+  --color-ink-soft: var(--color-zone-3);
+  --color-rule: var(--color-zone-0);
+  --color-rule-soft: var(--color-zone-8);
+  /* A sheet laid over the page (the color bar and its picker): one zone darker than paper in
+     light mode, one lighter in the booth, so layers separate by ground, not by shadow. */
+  --color-raised: var(--color-zone-9);
+  /* 5.7:1 on paper. */
+  --color-accent: oklch(0.52 0.21 355);
+  --color-code: var(--color-zone-0);
+  /* Invalid-input text and borders: 5.6:1 on paper. */
+  --color-error: oklch(0.52 0.19 27);
 }
 
-/* The light-theme code background is almost the same shade as the dark cards. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-code: var(--color-zinc-900);
+/* The viewing booth: the same sheet under a graphite ground. */
+/* The theme script in index.html sets data-theme from the saved choice or the system. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: var(--color-zone-1);
+  --color-ink: var(--color-zone-10);
+  --color-ink-soft: var(--color-zone-7);
+  --color-rule: var(--color-zone-7);
+  --color-rule-soft: var(--color-zone-3);
+  --color-raised: var(--color-zone-2);
+  /* 6.7:1 on the booth ground. */
+  --color-accent: oklch(0.74 0.17 355);
+  --color-code: var(--color-zone-0);
+  /* 6.3:1 on the booth ground. */
+  --color-error: oklch(0.72 0.16 27);
+}
+
+:root {
+  color-scheme: light;
+  accent-color: var(--color-accent);
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-zone-6) var(--color-paper);
+  scroll-padding-top: 1.5rem;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-zone-10);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Range inputs are the browser's own, so they read as sliders at a glance; `accent-color` on
+   :root colors their thumb and filled track magenta. (Hand-drawn hairline sliders were tried and
+   set aside: visitors didn't recognise them as controls.) */
+@layer base {
+  :root[data-theme="dark"] .logo-light,
+  :root:not([data-theme="dark"]) .logo-dark {
+    display: none;
   }
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
 /* Prism sets its own background on <pre>; `:root` outranks it in any load order. */
 :root pre[class*="language-"] {
   background: var(--color-code);
+  border-radius: 0;
+  margin: 0;
+}
+
+/* Prism's okaidia pink (#f92672) is under 4.5:1 on dark code grounds; AA needs 4.5:1.
+   The extra `code` selector outranks prism.css whatever order they load in. */
+code .token.property {
+  color: #ff6699;
 }
 
 ::-webkit-color-swatch-wrapper {
@@ -43,8 +177,226 @@
   border-radius: 0;
 }
 
-/* Prism's okaidia pink (#f92672) is 3.9:1 on the code background; AA needs 4.5:1.
-   The extra `code` selector outranks prism.css whatever order they load in. */
-code .token.property {
-  color: #ff6699;
+@layer components {
+  /* The masthead's color bar: real patches, not decoration. */
+  .control-strip {
+    display: flex;
+    height: 2.25rem;
+    border-bottom: 1px solid var(--color-zone-0);
+    background: var(--color-zone-10);
+  }
+  .control-strip > span {
+    flex: 1;
+  }
+  .control-strip > .strip-label {
+    flex: none;
+    padding-inline: 0.625rem;
+    border-inline: 1px solid var(--color-zone-0);
+    font: 600 0.6875rem/2.25rem var(--font-mono);
+    letter-spacing: 0.06em;
+    color: var(--color-zone-0);
+  }
+  .control-strip > .strip-target {
+    flex: none;
+    display: grid;
+    width: 2.25rem;
+    place-items: center;
+    color: var(--color-zone-0);
+  }
+
+  /* A sheet laid over the page. In light mode the accent steps one notch darker here, the same
+     magenta, so links on the darker ground keep 4.5:1 (4.4:1 with the paper value). */
+  .raised-sheet {
+    background: var(--color-raised);
+  }
+  :root:not([data-theme="dark"]) .raised-sheet {
+    /* 5.0:1 on zone-9. */
+    --color-accent: oklch(0.49 0.2 355);
+  }
+
+  /* Crop marks at a plate's four corners. */
+  .plate {
+    position: relative;
+    padding: 1.25rem;
+    --crop: 1rem;
+    --crop-gap: -0.5rem;
+  }
+  .plate::before,
+  .plate::after,
+  .plate > .crop::before,
+  .plate > .crop::after {
+    content: "";
+    position: absolute;
+    width: var(--crop);
+    height: var(--crop);
+    border: 0 solid var(--color-rule);
+    pointer-events: none;
+  }
+  .plate::before {
+    top: var(--crop-gap);
+    left: var(--crop-gap);
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .plate::after {
+    top: var(--crop-gap);
+    right: var(--crop-gap);
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+  .plate > .crop::before {
+    bottom: var(--crop-gap);
+    left: var(--crop-gap);
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+  .plate > .crop::after {
+    bottom: var(--crop-gap);
+    right: var(--crop-gap);
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+
+  /* Plate opener: number, title, then a rule running to the column edge. */
+  .plate-opener {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .plate-opener > .plate-number {
+    font-size: 2.75rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .plate-opener > h2,
+  .plate-opener > h3 {
+    font-size: 1.875rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  .plate-opener::after {
+    content: "";
+    flex: 1;
+    min-width: 2rem;
+    align-self: center;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .plate-rail {
+    list-style: none;
+    padding: 0;
+  }
+  .plate-rail a {
+    display: grid;
+    grid-template-columns: 1.25rem 2.25rem 1fr;
+    align-items: baseline;
+    padding-block: 0.375rem;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+  .plate-rail a::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    align-self: center;
+    border: 1px solid transparent;
+    transition:
+      background-color 120ms ease-out,
+      border-color 120ms ease-out;
+  }
+  .plate-rail a:hover {
+    text-decoration: underline;
+  }
+  .plate-rail a[aria-current] {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  .plate-rail a[aria-current]::before {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .plate-rail-number {
+    font: 600 0.75rem var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Text with its term definitions: beside it on wide screens, after it on narrow ones. */
+  /* A container query, not a media query: the notes move to the margin only when the plate
+     itself has room for 68ch of text plus the notes column. */
+  .annotated {
+    container-type: inline-size;
+  }
+  .annotated-layout {
+    display: grid;
+    /* minmax(0, …) so wide content after the text, such as a code value, scrolls inside its
+       own box instead of widening the column past the screen. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  @container (width >= 54rem) {
+    /* The 1fr row takes the notes' extra height, so a long list of notes runs down beside the
+       content that follows the text instead of pushing it down. */
+    .annotated-layout {
+      grid-template-columns: minmax(0, 68ch) 15rem;
+      grid-template-rows: auto 1fr;
+      column-gap: 2.5rem;
+      align-items: start;
+    }
+    .annotated-layout > .margin-notes {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .annotated-after {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+  .margin-notes {
+    border-top: 1px solid var(--color-rule);
+    padding-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .margin-notes dl > div + div {
+    margin-top: 0.625rem;
+  }
+  .margin-notes dt {
+    font-weight: 600;
+  }
+  .margin-notes dt a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .margin-notes dd {
+    color: var(--color-ink-soft);
+  }
+
+  .glossary > div {
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--color-rule-soft);
+    scroll-margin-top: 1.5rem;
+  }
+  .glossary > div:target {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 0.25rem;
+  }
+  .glossary dt {
+    font-weight: 600;
+  }
+  .glossary dd {
+    color: var(--color-ink-soft);
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plate-rail a::before {
+      transition: none;
+    }
+  }
 }

@@ -1,18 +1,23 @@
+import ColorBasics from "./ColorBasics";
+import FormatExplorer from "./FormatExplorer";
+import WideGamut from "./WideGamut";
+import SetChannels from "./SetChannels";
 import MixColors from "./MixColors";
-import AdjustHSL from "./AdjustHSL";
+import PerceptualAdjust from "./PerceptualAdjust";
 import AdjustAlpha from "./AdjustAlpha";
-import LightenDarken from "./LightenDarken";
-import ColorHarmonies from "./ColorHarmonies";
-import SetRgb from "./SetRgb";
+import Glossary from "./Glossary";
+
 function App() {
   return (
     <>
+      <ColorBasics />
+      <FormatExplorer />
+      <WideGamut />
+      <SetChannels />
       <MixColors />
-      <AdjustHSL />
+      <PerceptualAdjust />
       <AdjustAlpha />
-      <LightenDarken />
-      <ColorHarmonies />
-      <SetRgb />
+      <Glossary />
     </>
   );
 }

@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: color-box",
+  "extensions": {
+    "colorMeta": {
+      "zone-0": {
+        "role": "neutral",
+        "displayName": "Registration Black",
+        "canonical": "oklch(0.15 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-1": {
+        "role": "neutral",
+        "displayName": "Graphite Booth",
+        "canonical": "oklch(0.232 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-2": {
+        "role": "neutral",
+        "displayName": "Zone 2",
+        "canonical": "oklch(0.314 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-3": {
+        "role": "neutral",
+        "displayName": "Zone 3",
+        "canonical": "oklch(0.396 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-4": {
+        "role": "neutral",
+        "displayName": "Zone 4",
+        "canonical": "oklch(0.478 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-5": {
+        "role": "neutral",
+        "displayName": "Zone 5",
+        "canonical": "oklch(0.56 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-6": {
+        "role": "neutral",
+        "displayName": "Zone 6",
+        "canonical": "oklch(0.642 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-7": {
+        "role": "neutral",
+        "displayName": "Zone 7",
+        "canonical": "oklch(0.724 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-8": {
+        "role": "neutral",
+        "displayName": "Zone 8",
+        "canonical": "oklch(0.806 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-9": {
+        "role": "neutral",
+        "displayName": "Zone 9",
+        "canonical": "oklch(0.888 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "zone-10": {
+        "role": "neutral",
+        "displayName": "Press-Sheet White",
+        "canonical": "oklch(0.97 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Press-Sheet White",
+        "canonical": "oklch(0.97 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Registration Black",
+        "canonical": "oklch(0.15 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(0.396 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Registration Black Rule",
+        "canonical": "oklch(0.15 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "oklch(0.806 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "code": {
+        "role": "neutral",
+        "displayName": "Code Ground",
+        "canonical": "oklch(0.15 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "paper-booth": {
+        "role": "neutral",
+        "displayName": "Graphite Booth",
+        "canonical": "oklch(0.232 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "ink-booth": {
+        "role": "neutral",
+        "displayName": "Booth Ink",
+        "canonical": "oklch(0.97 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "ink-soft-booth": {
+        "role": "neutral",
+        "displayName": "Booth Soft Ink",
+        "canonical": "oklch(0.724 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "rule-booth": {
+        "role": "neutral",
+        "displayName": "Booth Rule",
+        "canonical": "oklch(0.724 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "rule-soft-booth": {
+        "role": "neutral",
+        "displayName": "Booth Soft Rule",
+        "canonical": "oklch(0.396 0.003 128)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 128)",
+          "oklch(0.232 0.003 128)",
+          "oklch(0.314 0.003 128)",
+          "oklch(0.396 0.003 128)",
+          "oklch(0.478 0.003 128)",
+          "oklch(0.56 0.003 128)",
+          "oklch(0.642 0.003 128)",
+          "oklch(0.724 0.003 128)",
+          "oklch(0.806 0.003 128)",
+          "oklch(0.888 0.003 128)",
+          "oklch(0.97 0.003 128)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Process Magenta",
+        "canonical": "oklch(0.52 0.21 355)",
+        "tonalRamp": [
+          "oklch(0.15 0.057 355)",
+          "oklch(0.27 0.103 355)",
+          "oklch(0.39 0.149 355)",
+          "oklch(0.51 0.195 355)",
+          "oklch(0.63 0.179 355)",
+          "oklch(0.75 0.134 355)",
+          "oklch(0.86 0.092 355)",
+          "oklch(0.95 0.057 355)"
+        ]
+      },
+      "accent-booth": {
+        "role": "primary",
+        "displayName": "Process Magenta (booth)",
+        "canonical": "oklch(0.74 0.17 355)",
+        "tonalRamp": [
+          "oklch(0.15 0.057 355)",
+          "oklch(0.27 0.103 355)",
+          "oklch(0.39 0.149 355)",
+          "oklch(0.51 0.195 355)",
+          "oklch(0.63 0.179 355)",
+          "oklch(0.75 0.134 355)",
+          "oklch(0.86 0.092 355)",
+          "oklch(0.95 0.057 355)"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Brick Red",
+        "canonical": "oklch(0.52 0.19 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 27)",
+          "oklch(0.27 0.093 27)",
+          "oklch(0.39 0.135 27)",
+          "oklch(0.51 0.176 27)",
+          "oklch(0.63 0.162 27)",
+          "oklch(0.75 0.121 27)",
+          "oklch(0.86 0.083 27)",
+          "oklch(0.95 0.052 27)"
+        ]
+      },
+      "error-booth": {
+        "role": "error",
+        "displayName": "Brick Red (booth)",
+        "canonical": "oklch(0.72 0.16 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 27)",
+          "oklch(0.27 0.093 27)",
+          "oklch(0.39 0.135 27)",
+          "oklch(0.51 0.176 27)",
+          "oklch(0.63 0.162 27)",
+          "oklch(0.75 0.121 27)",
+          "oklch(0.86 0.083 27)",
+          "oklch(0.95 0.052 27)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Plate numbers in the plate opener."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Plate titles, Glossary and Install headings; uppercase."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-sections inside a plate."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory prose, capped at 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form and swatch labels; theme button."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Plate rail entries; 600 when current."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Margin notes and their definitions."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Swatch status rows, Original/Result heads, slider notes."
+      },
+      "mono-value": {
+        "displayName": "Mono Value",
+        "purpose": "Inputs, selects, values, install command, code."
+      },
+      "mono-index": {
+        "displayName": "Mono Index",
+        "purpose": "Plate numbers in the rail."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "rail-marker",
+        "value": "120ms ease-out",
+        "purpose": "Plate rail current tick fill and border; none under prefers-reduced-motion."
+      },
+      {
+        "name": "control-hover",
+        "value": "150ms (Tailwind transition-colors default)",
+        "purpose": "Color change on theme toggle and copy button hover."
+      },
+      {
+        "name": "copy-status-reset",
+        "value": "2000ms",
+        "purpose": "How long a copy button shows its copied or failed icon."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "annotated-container",
+        "value": "54rem (container query on .annotated)"
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--color-accent); outline-offset: 2px",
+      "purpose": "Every focusable element; sits outside a 2px error border."
+    },
+    "theme": {
+      "attribute": "data-theme",
+      "darkSelector": ":root[data-theme=\"dark\"]",
+      "storageKey": "color-box-theme",
+      "note": "Set before first paint by the inline script in index.html; follows the system until overridden."
+    }
+  },
+  "components": [
+    {
+      "name": "Color Input",
+      "kind": "input",
+      "refersTo": "input-color",
+      "description": "Color text field; 2px error border and message when the color is not recognized.",
+      "html": "<label class=\"ds-label\" for=\"ds-c\">Color</label><input id=\"ds-c\" class=\"ds-input\" value=\"oklch(0.7 0.2 150)\"><label class=\"ds-label\" for=\"ds-c2\">Color</label><input id=\"ds-c2\" class=\"ds-input\" aria-invalid=\"true\" value=\"#33669\"><p class=\"ds-error\">Color not recognized. Try hex, a CSS color name, rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch(), or color().</p>",
+      "css": ".ds-label { display:block; margin-bottom:0.25rem; font-family: -apple-system, BlinkMacSystemFont, 'segoe ui', roboto, arial, sans-serif; font-size:0.875rem; font-weight:600; color:var(--color-ink); } .ds-input { display:block; width:100%; margin-bottom:0.5rem; padding:0.375rem 0.5rem; border:1px solid var(--color-rule); border-radius:0; background:var(--color-paper); color:var(--color-ink); font-family: Menlo, Consolas, Monaco, monospace; font-size:0.875rem; } .ds-input[aria-invalid=\"true\"] { border:2px solid var(--color-error); } .ds-input:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; } .ds-error { font-family: -apple-system, BlinkMacSystemFont, 'segoe ui', roboto, arial, sans-serif; font-size:0.875rem; color:var(--color-error); margin:0 0 0.5rem; }"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Space and method pickers; same box as the color input.",
+      "html": "<select class=\"ds-select\"><option>oklch()</option><option>oklab()</option><option>rgb()</option></select>",
+      "css": ".ds-select { width:100%; padding:0.375rem 0.5rem; border:1px solid var(--color-rule); border-radius:0; background:var(--color-paper); color:var(--color-ink); font-family: Menlo, Consolas, Monaco, monospace; font-size:0.875rem; } .ds-select:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }"
+    },
+    {
+      "name": "Range Slider",
+      "kind": "input",
+      "refersTo": "",
+      "description": "Hand-drawn slider: 2px ink-soft hairline track, square accent thumb, 1.5rem tall.",
+      "html": "<label class=\"ds-rl\">Lightness <span>(0.8)</span></label><input class=\"ds-range\" type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.8\">",
+      "css": ".ds-rl { display:block; font-family: -apple-system, BlinkMacSystemFont, 'segoe ui', roboto, arial, sans-serif; font-size:0.875rem; font-weight:600; color:var(--color-ink); } .ds-rl span { opacity:0.8; } .ds-range { appearance:none; width:100%; height:1.5rem; background:transparent; } .ds-range::-webkit-slider-runnable-track { height:2px; background:var(--color-ink-soft); } .ds-range::-moz-range-track { height:2px; background:var(--color-ink-soft); } .ds-range::-webkit-slider-thumb { appearance:none; width:0.875rem; height:0.875rem; margin-top:calc(1px - 0.4375rem); background:var(--color-accent); border:0; border-radius:0; } .ds-range::-moz-range-thumb { width:0.875rem; height:0.875rem; background:var(--color-accent); border:0; border-radius:0; } .ds-range:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "button-theme",
+      "description": "Outlined square button naming the theme it switches to.",
+      "html": "<button class=\"ds-toggle\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21.75 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009-5.998z\"/></svg>Dark mode</button>",
+      "css": ".ds-toggle { display:flex; align-items:center; gap:0.5rem; height:2.25rem; padding:0 0.75rem; border:1px solid var(--color-rule); border-radius:0; background:var(--color-paper); color:var(--color-ink); font-family: -apple-system, BlinkMacSystemFont, 'segoe ui', roboto, arial, sans-serif; font-size:0.875rem; font-weight:600; transition:color 150ms, border-color 150ms; cursor:pointer; } .ds-toggle svg { width:1.25rem; height:1.25rem; } .ds-toggle:hover { border-color:var(--color-accent); color:var(--color-accent); } .ds-toggle:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }"
+    },
+    {
+      "name": "Plate Rail",
+      "kind": "nav",
+      "refersTo": "plate-rail-item",
+      "description": "Numbered contents rail; current plate in accent with a filled square tick.",
+      "html": "<ol class=\"ds-rail\"><li><a href=\"#\"><span class=\"ds-n\">03</span>Wide gamut</a></li><li><a href=\"#\" aria-current=\"location\"><span class=\"ds-n\">04</span>Channels in any space</a></li><li><a href=\"#\"><span class=\"ds-n\">05</span>Mix colors</a></li></ol>",
+      "css": ".ds-rail { list-style:none; padding:0; margin:0; } .ds-rail a { display:grid; grid-template-columns:1.25rem 2.25rem 1fr; align-items:baseline; padding-block:0.375rem; color:var(--color-ink); font-family: -apple-system, BlinkMacSystemFont, 'segoe ui', roboto, arial, sans-serif; font-size:0.875rem; text-decoration:none; } .ds-rail a::before { content:''; width:0.5rem; height:0.5rem; align-self:center; border:1px solid transparent; transition:background-color 120ms ease-out, border-color 120ms ease-out; } .ds-rail a:hover { text-decoration:underline; } .ds-rail a[aria-current] { color:var(--color-accent); font-weight:600; } .ds-rail a[aria-current]::before { background:var(--color-accent); border-color:var(--color-accent); } .ds-rail a:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; } .ds-n { font-family: Menlo, Consolas, Monaco, monospace; font-size:0.75rem; font-weight:600; font-variant-numeric:tabular-nums; }"
+    },
+    {
+      "name": "Plate Opener",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Plate number, condensed caps title, and a rule to the column edge.",
+      "html": "<div class=\"ds-opener\"><span class=\"ds-pn\">05</span><h2>Mix colors</h2></div>",
+      "css": ".ds-opener { display:flex; align-items:baseline; gap:1rem; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform:uppercase; line-height:1; color:var(--color-ink); } .ds-pn { font-size:2.75rem; font-weight:800; font-variant-numeric:tabular-nums; } .ds-opener h2 { margin:0; font-size:1.875rem; font-weight:800; letter-spacing:0.01em; } .ds-opener::after { content:''; flex:1; min-width:2rem; align-self:center; border-top:1px solid var(--color-rule); }"
+    },
+    {
+      "name": "Code Plate",
+      "kind": "card",
+      "refersTo": "code-sample",
+      "description": "Code sample on the black code ground, framed by four crop marks.",
+      "html": "<div class=\"ds-plate\"><span class=\"ds-crop\"></span><pre class=\"ds-code\">const green = new Color(\"oklch(0.7 0.2 150)\");\nconsole.log(formatColor(darken(green, 20)));</pre></div>",
+      "css": ".ds-plate { position:relative; padding:1.25rem; } .ds-plate::before, .ds-plate::after, .ds-crop::before, .ds-crop::after { content:''; position:absolute; width:1rem; height:1rem; border:0 solid var(--color-rule); pointer-events:none; } .ds-plate::before { top:-0.5rem; left:-0.5rem; border-top-width:1px; border-left-width:1px; } .ds-plate::after { top:-0.5rem; right:-0.5rem; border-top-width:1px; border-right-width:1px; } .ds-crop::before { bottom:-0.5rem; left:-0.5rem; border-bottom-width:1px; border-left-width:1px; } .ds-crop::after { bottom:-0.5rem; right:-0.5rem; border-bottom-width:1px; border-right-width:1px; } .ds-code { margin:0; padding:1.25rem; background:var(--color-code); color:var(--color-zone-10); font-family: Menlo, Consolas, Monaco, monospace; font-size:0.875rem; white-space:pre-wrap; border-radius:0; }"
+    },
+    {
+      "name": "Swatch",
+      "kind": "card",
+      "refersTo": "swatch",
+      "description": "Original beside result, values with copy, and always-present sRGB / Your display status rows.",
+      "html": "<div class=\"ds-swatch\"><div class=\"ds-oh\"><span>Original</span><span>Result</span></div><div class=\"ds-band\"><div style=\"background:#336699\"></div><div style=\"background:#8dc3fb\"></div></div><p class=\"ds-v ds-sm\">rgb(140.88397 194.6578 251.37022)</p><p class=\"ds-v\">#8dc3fb</p><dl class=\"ds-st\"><dt>sRGB</dt><dd>Inside</dd><dt>Your display</dt><dd>Fits what it reports</dd></dl></div>",
+      "css": ".ds-swatch { width:22rem; max-width:100%; border:1px solid var(--color-rule); background:var(--color-paper); color:var(--color-ink); font-family: -apple-system, BlinkMacSystemFont, 'segoe ui', roboto, arial, sans-serif; } .ds-oh { display:grid; grid-template-columns:1fr 1fr; padding:0.25rem 0.5rem; border-bottom:1px solid var(--color-rule); font-size:0.75rem; color:var(--color-ink-soft); } .ds-band { display:flex; height:6rem; border-bottom:1px solid var(--color-rule); } .ds-band > div { flex:1; } .ds-band > div + div { border-left:1px solid var(--color-rule); } .ds-v { margin:0; padding-left:0.5rem; font-family: Menlo, Consolas, Monaco, monospace; font-size:0.875rem; line-height:2rem; font-variant-numeric:tabular-nums; white-space:nowrap; overflow-x:auto; } .ds-sm { font-size:0.75rem; } .ds-st { display:grid; grid-template-columns:max-content 1fr; gap:0.125rem 0.75rem; margin:0; padding:0.5rem; border-top:1px solid var(--color-rule); font-size:0.75rem; } .ds-st dt { color:var(--color-ink-soft); } .ds-st dd { margin:0; }"
+    },
+    {
+      "name": "Margin Note",
+      "kind": "custom",
+      "refersTo": "margin-note",
+      "description": "Term definition in the margin, linking to the glossary.",
+      "html": "<aside class=\"ds-notes\"><dl><div><dt><a href=\"#\">Chroma</a></dt><dd>Roughly, the amount of color: 0 is a gray and larger is more vivid. It has no fixed maximum.</dd></div></dl></aside>",
+      "css": ".ds-notes { width:15rem; border-top:1px solid var(--color-rule); padding-top:0.5rem; font-family: -apple-system, BlinkMacSystemFont, 'segoe ui', roboto, arial, sans-serif; font-size:0.8125rem; line-height:1.5; } .ds-notes dl { margin:0; } .ds-notes dt { font-weight:600; } .ds-notes dt a { color:var(--color-accent); text-decoration:underline; text-underline-offset:0.2em; text-decoration-thickness:1px; } .ds-notes dt a:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; } .ds-notes dd { margin:0; color:var(--color-ink-soft); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Press Check",
+    "overview": "The page is a press-check sheet: a run of numbered plates of live color, each one checked against its numbers before it is signed off. Paper is a cool press-sheet white, ink is registration black, and every neutral between them is one step of a single 11-step OKLCH lightness ramp, the same ramp the masthead's control strip prints as real patches. Dark mode is the viewing booth: the same sheet under a graphite ground, with the roles remapped rather than a second palette invented.\n\nColor belongs to the demos. The chrome around them is neutral, drawn in hairline rules, crop marks, ticks and outlines, so the only chromatic color a visitor sees is either a color the library produced or the single process-magenta accent that says \"you are here\" or \"this goes somewhere\". Density is that of a reading page with instruments in it: a 68ch text column, definitions in the margin, controls and results directly under the prose that explains them, and the code that produced each result in a crop-marked plate below.\n\nNothing is rounded, nothing casts a shadow, nothing is decorative. Corners are square because the sheet is cut square; depth comes from rules and from the one black ground the code sits on.",
+    "keyCharacteristics": [
+      "One neutral ramp (zone-0 to zone-10, hue 128, chroma 0.003) for every non-demo color.",
+      "One accent, process magenta, reserved for wayfinding: links, focus, the current plate, hover on controls, slider thumbs.",
+      "Condensed grotesk caps for plate openers only; system sans for reading; mono for code and values, with tabular figures for every quantity.",
+      "State is a mark: weight, a 2px border, an outline, a filled tick. Validation error is the one state that also carries a hue.",
+      "Every transform shows original beside result.",
+      "Square corners and 1px rules everywhere; no shadows."
+    ],
+    "rules": [
+      {
+        "name": "The One Ramp Rule",
+        "body": "Every neutral is a zone step. A gray that is not one of zone-0 to zone-10 does not belong on the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Wayfinding-Only Rule",
+        "body": "Magenta marks where you are and what you can act on. It never fills a panel, tints a background, or decorates a heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Demo Owns Color Rule",
+        "body": "Outside the accent, the error red and the strip patches, every chromatic color on the page was produced by the library in a demo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Any quantity (plate number, channel value, color string, version) is set with tabular figures so columns of numbers hold still as values change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Caps Are For Plates Rule",
+        "body": "Condensed uppercase is reserved for plate openers and the few section headings at the same level. Body, labels and nav are sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Notes Follow The Container Rule",
+        "body": "Margin notes move into the margin only when their own block has room for 68ch plus the notes column. Never key them to the viewport.",
+        "section": "layout"
+      },
+      {
+        "name": "The No-Shadow Rule",
+        "body": "Separation is a rule, an outline or a ground change. A shadow has no place on a press sheet.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** take every neutral from the zone ramp and use the semantic roles (paper, ink, ink-soft, rule, rule-soft, code) so the booth remap works.",
+      "**Do** keep magenta for wayfinding: links (underlined, 1px, 0.2em offset), focus, current plate, control hover, slider thumbs.",
+      "**Do** show state with marks: 600 weight, a 2px border, an outline, a filled tick.",
+      "**Do** put the original beside the result for every transform, and the code that produced it in a crop-marked plate below.",
+      "**Do** set every quantity in tabular figures, and every copyable value in mono with a copy button.",
+      "**Do** keep component heights fixed through state changes (always-present status rows, last valid color held while input is invalid).",
+      "**Do** check both modes against WCAG AA: 4.5:1 for text, 3:1 for borders and controls."
+    ],
+    "donts": [
+      "**Don't** round a corner or add a box-shadow.",
+      "**Don't** use color as decoration: no tinted panels, colored headings or gradient fills. The only gradients on the page are a demo's stepped mix results.",
+      "**Don't** introduce a second accent or use hue for state other than validation error.",
+      "**Don't** put crop marks on anything but code samples.",
+      "**Don't** float callouts over demo results; warnings are inline sentences or status rows.",
+      "**Don't** set body, labels or nav in the condensed caps face."
+    ]
+  }
+}

@@ -56,14 +56,14 @@ function CopyToClipboard({ value, label }: CopyToClipboardProps) {
         disabled={!value}
         title={statusMessages[status] || actionLabel}
         aria-label={actionLabel}
-        className="group flex h-5 w-5 items-center justify-center rounded transition-all disabled:opacity-40"
+        className="flex h-5 w-5 items-center justify-center transition-colors enabled:hover:text-accent disabled:opacity-40"
       >
         {status === "copied" ? (
-          <Check className="h-4 w-4 stroke-teal-600" />
+          <Check className="h-4 w-4 stroke-current" />
         ) : status === "failed" ? (
-          <XMark className="h-4 w-4 stroke-red-500" />
+          <XMark className="h-4 w-4 stroke-current" />
         ) : (
-          <Duplicate className="h-4 w-4 stroke-current transition-all group-enabled:group-hover:stroke-blue-500" />
+          <Duplicate className="h-4 w-4 stroke-current" />
         )}
       </button>
       <span role="status" className="sr-only">
