@@ -1,10 +1,10 @@
-# Two pages: library showcase and Learn color
+# Two pages: library showcase and Learn about color
 
 Supersedes the single-page layout of `2026-12-10-color-box-v3-redesign.md` (tasks 1-22 done
 there; its task 23, the release, now waits for this plan). The v3 release waits for both pages.
 Red-teamed 2026-12-11; the amendments are folded in below.
 
-**Where things stand (2026-12-11):** approved, not started; run inline, no per-task commits. The
+**Where things stand (2026-12-12):** tasks 1-5, 7-14 and 2a done; task 6 (deploy check) tabled to task 29. Run inline, no per-task commits. The
 single page is finished and reviewed (old plan tasks 1-22) and everything on branch
 `v3-redesign` is uncommitted. Reusable starting points: sample builders and their tests
 (`src/ts/Components/*Sample.ts`), `ColorField`, `ColorSwatch/`, `CodeSample`, `CopyToClipboard`,
@@ -20,7 +20,7 @@ The site launches with v3 as two pages, each built for one reader:
   One OKLCH color picker, built with the library and labelled as such, drives a playground of six
   panels (formats, gamut, channels, mix, adjust, alpha and contrast). Each panel shows a live
   result and a short, runnable code sample, and links to the Learn card for any concept it uses.
-- **`/color-box/learn/`, Learn color.** A developer who has never studied color reads six short
+- **`/color-box/learn/`, Learn about color.** A developer who has never studied color reads six short
   chapters on how browsers handle color. Every concept is a card with its own link that *shows*
   the idea (opacity over a checkerboard, luminance, gamut, chroma and so on) and explains it in
   plain words; where it matters, it also says what CSS and browsers support (a dated line plus a
@@ -48,7 +48,7 @@ Every claim on either page is fact-checked and approved, as for the single page.
 
 - **Build:** Vite multi-page: `index.html` + `src/ts/main.tsx` and `learn/index.html` +
   `src/ts/learn.tsx`, both in `build.rollupOptions.input`. Shared static header (logo, version,
-  install, theme button) and a two-item nav, Library and Learn color. Learn's content is
+  install, theme button) and a two-item nav, Library and Learn about color. Learn's content is
   pre-rendered into `learn/index.html` at build time with `renderToStaticMarkup` (the method the
   tests already use) and hydrated in the browser.
 - **Picker:** an OKLCH lightness x chroma plane at the current hue, with a hue strip, on a canvas
@@ -137,7 +137,7 @@ Every claim on either page is fact-checked and approved, as for the single page.
 
 ### Phase 2: design the new elements
 
-- [ ] 4. Design pass (impeccable): set each page's mode in its surface brief (showcase:
+- [x] 4. Design pass (impeccable): set each page's mode in its surface brief (showcase:
       Operate-leaning playground; Learn: Read) and mock up, in the Press Check world, the picker
       and sticky bar, the two-column panel grid with collapsed code, one concept card with a
       "Your browser" check, and the shared nav — `.impeccable/surfaces/`, `.impeccable/mocks/`
@@ -153,58 +153,195 @@ Every claim on either page is fact-checked and approved, as for the single page.
       "Use the closest that fits", native sliders site-wide (DESIGN.md updated), and the picker
       moved into a drop-down from an always-sticky color bar (no modal; the page stays visible).
       This replaces the scroll-triggered compact bar and changes task 14's first-viewport check
-      from "picker visible" to "color bar and first panel row visible". Waiting on approval.
+      from "picker visible" to "color bar and first panel row visible".
+      Further maintainer feedback, all applied: layers separate by a raised ground
+      (`--color-raised`, `.raised-sheet`, DESIGN.md) instead of shadows; only the bar's
+      "Change color" button opens the picker (the value is selectable and has a copy button);
+      the status line keeps one height in every state; header is two balanced rows (logo +
+      version | page link + theme; lede | install); tabs and the tick nav were rejected for one
+      outlined link button, "Learn about color" / "Back to the library"; the Learn page is
+      named "Learn about color" (plan updated to match).
+      Showcase mock liked so far (2026-12-12). Next: the same review pass on `mock-learn.html`
+      (chapter rail, concept card, Your browser check, draft copy), then ask for approval of both
+      mocks and tick this task. Committed and pushed as `1abd97f` on `v3-redesign`.
+      Learn review pass started 2026-12-12: the Your browser check now uses the showcase's
+      check / cross icons instead of filled squares (brief updated); the Gamut mapping figure
+      says so when the screen can't show the P3 half (both halves otherwise look identical);
+      the Gamut figure has no handle (`PickerPlane`'s `onChange` is now optional: omitted, it
+      draws a still figure with no thumb or drag).
+      Both mocks approved by the maintainer 2026-12-12.
 
 ### Phase 3: two pages, shared shell
 
-- [ ] 5. Second Vite entry, `learn/index.html` + `src/ts/learn.tsx`, placeholder body —
+- [x] 5. Second Vite entry, `learn/index.html` + `src/ts/learn.tsx`, placeholder body —
       `vite.config.ts`, new files (simple)
       Verify: `npm run build` emits `dist/index.html` and `dist/learn/index.html`;
       `vite preview` serves both under `/color-box/`; version badge filled on both.
-- [ ] 6. Deploy check: find out how CloudFront currently serves `/color-box/` (default root object,
-      function or S3 website endpoint), then deploy the placeholder and load
-      `https://jgleman.com/color-box/learn/`; fix the routing if needed — `deploy.sh`, CloudFront
-      (standard). **Deploys: ask the maintainer before running.**
-      Verify: `/color-box/learn/` and `/color-box/learn` both return the Learn page; `/color-box/`
-      unchanged.
-- [ ] 7. Shared header and nav (Library / Learn color, `aria-current="page"`), theme script and
-      button on both pages — `index.html`, `learn/index.html`, `src/ts/mountShared.tsx`
-      (standard)
-      Verify: headless — nav works both ways; theme choice survives moving between pages;
-      `theme.test.ts` checks both pages' `<head>` script; header readable without JS.
+      Done 2026-12-12. Both pages build and serve, badges read v3.0.0-alpha.2, Learn mounts with
+      no console errors. Dev harnesses stay out of the build (explicit `rollupOptions.input`).
+      Notes: React now sits in a shared chunk both pages preload (Rollup named it `css-*.js`,
+      after the shared stylesheet import; cosmetic). `vite preview` answers `/color-box/learn`
+      (no slash) with the showcase via its SPA fallback, so task 6 must test that path on the
+      live site, not locally.
+- [~] 6. Deploy check — **tabled until the site is done** (maintainer, 2026-12-12); folded into
+      task 29. Read-only checks that day: `/color-box/` (a bucket subfolder) serves its
+      `index.html`, and `/color-box` gets a 302 to `/color-box/` from S3 itself, which points to
+      an S3 website-endpoint origin that resolves folder indexes; `/color-box/learn/` was 404
+      (not yet uploaded). Expect no routing change, but confirm at release.
+- [x] 7. Shared header, theme script and button on both pages, built to the approved mock: two
+      rows (logo + version | page link + theme; lede | install) and one outlined link to the other
+      page, "Learn about color" / "Back to the library" — `src/ts/Util/siteShell.ts` (+ test),
+      `vite.config.ts`, `index.html`, `learn/index.html`, `src/ts/mountShared.tsx` (standard)
+      Amended 2026-12-12 (maintainer): the approved mock replaced the two-item nav, so no
+      `aria-current`; the header and theme script are one source, inserted into both pages at
+      build time by the existing Vite HTML plugin rather than copied into each page.
+      Verify: headless — the page link works both ways; theme choice survives moving between
+      pages; tests check both pages get the theme script in `<head>`; header readable without JS.
+      Done 2026-12-12. `siteShell.ts` writes the theme script (from `theme.ts`'s constants, so
+      the old index.html-vs-theme.ts test is gone; the new test runs the generated script
+      against stubs) and the header; the plugin runs with `order: "pre"` and replaced the
+      version-only plugin. Headless at 1440 and 390: links go both ways, a dark choice on the
+      library is still dark on Learn, no console errors; the header text is in the served HTML.
+      The old header's extra approved copy (the "Small, typed..." line, the date-fns line, the
+      Documentation and GitHub links) now sits at the top of the showcase's main column until
+      task 14 places it. The dev-only mock and prototype pages keep their own copy of the
+      theme script until they're deleted.
 
 ### Phase 4: showcase
 
-- [ ] 8. Picker finished to the approved mock: `ColorField`, "Snap to sRGB" with `deltaEOK`, the
+- [x] 8. Picker finished to the approved mock: `ColorField`, "Snap to sRGB" with `deltaEOK`, the
       built-with caption and source link, live `new Color(...)` line, error state —
       `src/ts/Components/ColorPicker/` (standard)
       Verify: component tests; an invalid color keeps the last valid one and shows the error;
       snap moves an out-of-sRGB color inside.
-- [ ] 9. Playground shell: shared color state and its default, sticky compact bar, panel grid,
-      collapsible code (`CodeSample` gains a collapsed mode) — `src/ts/Components/Playground/`,
-      `CodeSample.tsx` (standard)
-      Verify: headless — bar appears only after the picker leaves the viewport; "Edit color"
-      returns focus to the picker; no horizontal scroll at 390; the default color gives every
-      panel something to show (checked against the panel list).
-- [ ] 10. Panels: Formats and Gamut (with presets), reusing `FormatRow` and `wideGamutSample`
+      Done 2026-12-12. The mock's `PickerSection` became the real `ColorPicker` (with
+      `PickerStatus`, `PlaneKey`, and `toColor` / `toOklchValue` / `parseOklch` /
+      `closestInSrgb` in `oklch.ts`); the mocks now use it. Per the approved mock the fix is
+      "Use the closest that fits" with no deltaEOK shown (the plan's "Snap to sRGB with
+      deltaEOK" predates the mock). Found and fixed: snapping Display P3 green left it outside
+      sRGB, because rounding to 4 decimals pushed the mapped color off sRGB's corner;
+      `closestInSrgb` now steps chroma in by the rounding unit until inside (tested on P3 red
+      and green and Rec. 2020 blue). Headless on the mock: invalid text keeps the last color
+      and shows the error; P3 green snaps inside and the status says so. The picker prototype
+      (`picker-prototype.html`, `src/ts/pickerPrototype.tsx`) is deleted as planned, so the
+      git-ignored `picker-check.mjs` needs pointing at a new page before it's used again.
+
+- [x] 9. Playground shell: shared color state and its default, the always-sticky color bar whose
+      "Change color" button opens the picker as a drop-down (approved mock), panel grid and
+      `Panel`, collapsible code (`CodeSample` gains a collapsed mode) —
+      `src/ts/Components/Playground/`, `CodeSample.tsx` (standard)
+      Amended 2026-12-12 (maintainer) to match the approved mock.
+      Verify: headless — the bar stays in view while scrolling; "Change color" opens the picker
+      and moves focus to its text field; Escape and Done close it and return focus to the
+      button; no horizontal scroll at 390; the default color gives every panel something to
+      show (checked against the panel list).
+      Done 2026-12-12. `Playground/` holds `Playground` (state, `DEFAULT_COLOR` = the P3 green
+      `oklch(0.85 0.31 145)`, empty grid for tasks 10-12), `ColorBar` and `Panel`, promoted
+      from the mock; `CodeSample` takes an optional `summary` for the collapsed mode. The
+      showcase mock uses the real pieces. Headless on the mock at 1440 and 390: bar at top 0
+      after scrolling, opening focuses the text field, Escape and Done close and refocus the
+      button, no horizontal scroll open or closed. Default checked by test (outside sRGB,
+      inside P3, chroma 0.31). Fixed from the mock: at 360 (and 390 with the picker open) the
+      bar's status icon ran under the button; the value row now wraps, so phone bars are about
+      86 px tall (68 on desktop). Not mounted on `index.html` until task 14.
+- [x] 10. Panels: Formats and Gamut (with presets), reusing `FormatRow` and `wideGamutSample`
       (standard)
       Verify: sample tests pass; panels follow the picker; Learn links resolve (test added in
       task 15). Decide where the swatch warnings live (Open questions).
-- [ ] 11. Panels: Channels and Mix (own second color, weight, space, hue method, presets)
+      Done 2026-12-12. `FormatsPanel` and `GamutPanel` in `Playground/`, to the approved mock:
+      Formats is the mock's compact list, not `FormatRow` (which stays for the single page
+      until task 14); both share the new `isWrittenInGamut` (`src/ts/Util/writtenInGamut.ts`,
+      moved out of `FormatRow`). Learn links go through `LearnLink` (`learn/#id`). Presets:
+      P3 red and Rec. 2020 red (the mock's Rec. 2020 green has chroma 0.47, past the picker's
+      0.4 scale, so it would have been clamped to another color); a test checks each preset
+      is the color it's named for. Fixed: `describeMapping` treated OKLCH colors inside sRGB
+      as moved (rounding leaves ~1e-16), so it now ignores distances under 1e-12. Headless on
+      the mock: panels follow the picker, typed color and presets; no horizontal scroll at
+      1440 or 390. Swatch warnings dropped (see Open questions). New panel copy (intros,
+      labels, "Try:") is unchecked and goes into the claim map (task 13).
+      Follow-up (maintainer, 2026-12-12): typed colors and presets stay exact. The shared
+      state is `PickedColor` (`{ oklch, css? }` in `oklch.ts`, with `colorOf` / `cssOf`); a
+      drag or slider move drops `css`. Headless: typed #336699 gives rgb(51 102 153) and
+      hsl(210 50% 40%), the bar and `new Color("#336699")` show it as typed; a slider move
+      goes back to `oklch()`. Known limit: the picker's channels have no alpha, so a typed
+      color with alpha (e.g. #3366) keeps it only until the next drag.
+
+- [x] 11. Panels: Channels and Mix (own second color, weight, space, hue method, presets)
       (standard)
       Verify: as task 10; results announced as today.
-- [ ] 12. Panels: Adjust and Alpha and contrast (standard)
+      Done 2026-12-12, with no mock for these panels' insides (task 4 mocked frames only), so
+      they follow the Gamut panel's pattern: a new shared `SwatchPair` (Gamut uses it too),
+      controls beside it, a result line with copy, collapsed code. Channels reuses
+      `setChannelsSample` and starts afresh when the picked color changes; Mix reuses
+      `mixSample` (its options builder is now exported as `mixOptionsSource`) and the
+      single page's `Gradient`, with one preset, "Blue + yellow", which sets your color to
+      blue and the second color to yellow. Headless on the mock: slider changes reach the
+      result and the summary line; a new color resets Channels; Mix announces its result
+      (blue + yellow: gray in rgb(), colored in oklab and oklch); no horizontal scroll at
+      1440 or 390. New copy goes into the claim map. `Gradient` moves out of `MixColors/`
+      when task 14 deletes the single page.
+      Revised after review (maintainer: the result was far from the slider and the steps
+      didn't react): Mix now stacks the path, a full-width slider under it (left = your
+      color, as on the path) and the result under the slider; both paths carry a marker at
+      the mix point (`Gradient` gained an optional `weight`). Headless: marker and thumb line
+      up (both at x 1217 at 73%), no horizontal scroll at 1440 or 390.
+      Also from review: `ColorField`'s "not recognized" message floats under the field (on
+      paper, error border; raised ground failed AA at 4.34:1) instead of pushing the page
+      down, and appears only after typing pauses 600 ms; it clears as soon as the text is a
+      color. DESIGN.md records it as the one floating-callout exception. Applies everywhere
+      `ColorField` is used. The function names under each panel title now link to their API
+      pages (`functionDocsUrl`); the code sample stays at the bottom (maintainer). Of the
+      seven linked so far only `mix` resolves on the live docs, which still describe 2.x;
+      the rest 404 until the v3 docs ship (task 14's link check / task 27).
+- [x] 12. Panels: Adjust and Alpha and contrast (standard)
       Verify: as task 10; results announced as today.
-- [ ] 13. Claim map: every approved claim in `2026-12-10-explainer-review.md` given a new home
+      Done 2026-12-12, no mock for the insides, so built on the revised Mix lesson: each
+      slider sits directly under what it changes (Adjust: the darken/lighten scale, then
+      Step, then the harmonies; Alpha: the checkerboard preview, then Alpha, then the text
+      color and contrast line). Reuses `perceptualSample`, `alphaSample` and the single
+      page's `ChipRow`; the checkerboard moved to `src/ts/Util/checkerboard.ts` (both pages'
+      Alpha demos use it). Headless at 1440 (light and dark) and 390: both follow the picked
+      color, sliders update the result, the announcement and the code summary; no horizontal
+      scroll. New intros link Learn ids `lightness`, `opacity` and `contrast` (to confirm in
+      task 15); new copy goes into the claim map. `ChipRow` moves out of
+      `PerceptualAdjust/` when task 14 deletes the single page.
+- [x] 13. Claim map: every approved claim in `2026-12-10-explainer-review.md` given a new home
       (showcase panel, Learn card, or retired with a reason) —
       `docs/plans/2026-12-11-claim-map.md` (standard)
       Verify: every claim number appears once; maintainer approves the retirements.
-- [ ] 14. Showcase page: positioning, install, short example, playground; remove `ColorBasics`,
+      Drafted 2026-12-12 (generated from the ledger, with a check that every number appears
+      exactly once): 81 claims to Learn, 22 to the showcase, 2 stay in code comments, 7
+      retired (4 already moot: 44, 69, 70, 101; 3 proposed: 34, 35, 36). Also lists claim
+      42's changed behavior (task 10) for re-approval and 16 new, unchecked showcase strings
+      (N1-N16). Approved 2026-12-12: retirements 34-36 and claim 42's new threshold (ledger
+      updated). N1-N16 fact-checked (opus) and reworded as suggested, approved 2026-12-12 (ledger round
+      3); N15 waits for the Learn chapters. Restored the Gamut rows' "(within tolerance)".
+- [x] 14. Showcase page: positioning, install, short example, playground; remove `ColorBasics`,
       `AnnotatedText`, `Glossary`, `PlateRail`, the plate 00 primer and their tests, or move them to
       Learn — `index.html`, `src/ts/Components/App.tsx` (standard). Needs task 13 done.
       Verify: all checks pass; at 1440 x 900 the picker and the first panel row are visible
       without scrolling, and the playground fits in about 2.5 viewports with code collapsed;
       every function link returns 200 (or is listed for task 27).
+      Done 2026-12-12. `index.html` is now: shared header (positioning lede + install),
+      the "Small, typed…" description (moved above the playground at the maintainer's
+      request: the page must say what the library is before any demo; the version and the
+      Documentation/GitHub links sit on its right, so the library header has no version
+      badge, via a `<!-- library-version -->` marker; Learn's header keeps it), the playground,
+      then Example (plate 00's code
+      and explanation, without margin notes), What's new in 3.0, Install. Removed `App`,
+      `ColorBasics`, `ColorSwatch`, `FormatExplorer`, `WideGamut`, `SetChannels`, `MixColors`,
+      `PerceptualAdjust`, `AdjustAlpha`, `Glossary`, `AnnotatedText`, `PlateOpener`,
+      `PlateRail`, `plates.ts` and their tests (183 tests now). Moved `Gradient` and `ChipRow`
+      into `Playground/`, `formatExplorerSample` to `Components/`, `formatNotes` to `Util/`
+      (kept for Learn ch2, per the claim map); `glossary.ts` and `colorBasicsSample.ts` stay
+      for Learn. Skip link now targets the playground (`#root`). Fixed a task 7 bug: the
+      header logo's path doubled the base in dev (Vite adds it), test-first.
+      Measured at 1440 x 900 (build): color bar and the Formats/Gamut row in the first
+      viewport (the row starts at 482 px, below the description); playground 2,075 px = 2.31 viewports. Links for task 27 (404 until the v3 docs
+      and this branch ship): formatColor, inGamut, toGamut, deltaEOK, getChannel, setChannel,
+      and the picker's source link (color-box-demo `main`). The other nine return 200.
+      Left for task 16: the `.annotated`, `.margin-notes` and `.glossary` CSS is unused now;
+      Learn keeps `.plate-rail` and `.plate-opener`.
 
 ### Phase 5: Learn
 
@@ -250,7 +387,9 @@ Every claim on either page is fact-checked and approved, as for the single page.
 - [ ] 28. Final branch review with the `reviewer` agent against this plan (standard)
       Verify: findings fixed or accepted by the maintainer.
 - [ ] 29. Release: the old plan's task 23 (repin `^3.0.0`, migration-notes link, `latest` tag)
-      (simple)
+      (simple), plus tabled task 6: after deploying (ask first), `/color-box/learn/` and
+      `/color-box/learn` both return the Learn page and `/color-box/` is the new showcase; if
+      not, fix routing in CloudFront with the maintainer.
 
 ## Risks
 
@@ -286,6 +425,7 @@ Every claim on either page is fact-checked and approved, as for the single page.
   tolerance). Still to design (tasks 4, 8): a legend for the outlines (solid = sRGB edge,
   dashed = P3 edge).
 - The card list and chapter lengths (task 15).
-- Where the swatch warnings, set aside on the single page, end up: the Gamut panel or Learn.
-  Decide at task 10.
+- ~~Where the swatch warnings end up.~~ **Dropped from the showcase** (maintainer, 2026-12-12):
+  the color bar and picker status already say whether a color fits sRGB, and the Gamut panel
+  states it; what the visitor's screen shows lives on Learn's Gamut card ("Your browser").
 - The playground's default color (task 9); working choice is a P3 green just outside sRGB.

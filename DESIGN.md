@@ -290,5 +290,5 @@ When a value falls outside a format's gamut, a short sentence follows the value,
 - **Don't** use color as decoration: no tinted panels, colored headings or gradient fills. The only gradients on the page are a demo's stepped mix results.
 - **Don't** introduce a second accent or use hue for state other than validation error.
 - **Don't** put crop marks on anything but code samples.
-- **Don't** float callouts over demo results; warnings are inline sentences or status rows.
+- **Don't** float callouts over demo results; warnings are inline sentences or status rows. The one exception is a color field's "not recognized" message, which floats under the field on paper with an error border (an inline one pushed the page down while typing) and appears only after typing pauses for 600 ms.
 - **Don't** set body, labels or nav in the condensed caps face.

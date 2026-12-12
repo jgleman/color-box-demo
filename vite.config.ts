@@ -3,8 +3,11 @@ import { defineConfig } from "vite";
 import * as path from "path";
 import { readFileSync } from "fs";
 import react from "@vitejs/plugin-react";
+import { injectSiteShell } from "./src/ts/Util/siteShell";
 
 const projectDir = import.meta.dirname;
+
+const BASE = "/color-box";
 
 const colorBoxVersion: string = JSON.parse(
   readFileSync(
@@ -18,12 +21,26 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name: "html-inject-color-box-version",
-      transformIndexHtml: (html) =>
-        html.replace("%COLOR_BOX_VERSION%", colorBoxVersion),
+      name: "html-site-shell",
+      // Runs before Vite's own HTML processing, so the injected markup is handled like the rest
+      // of the page.
+      transformIndexHtml: {
+        order: "pre",
+        handler: (html) =>
+          injectSiteShell(html, { base: BASE, version: colorBoxVersion }),
+      },
     },
   ],
-  base: "/color-box",
+  base: BASE,
+  build: {
+    rollupOptions: {
+      // One entry per page. Dev-only mock pages (mock-*.html) stay out.
+      input: {
+        main: path.resolve(projectDir, "index.html"),
+        learn: path.resolve(projectDir, "learn/index.html"),
+      },
+    },
+  },
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
   },

@@ -16,12 +16,19 @@ export const DISTANCE_DIGITS = 4;
 export const JUST_NOTICEABLE = 0.02;
 
 /**
- * What mapping into sRGB did, from the deltaEOK it moved the color. Only an
- * exact 0 counts as unchanged: `inGamut` allows a small tolerance, and
- * `toGamut` still clips a color that is just past the edge.
+ * Distances below this are floating-point rounding from converting a color to sRGB and back
+ * (about 1e-16 for OKLCH input), not a move. A clip of a color just past the sRGB edge is far
+ * larger (about 1e-5 for a channel at 1.00005).
+ */
+const ROUNDING_NOISE = 1e-12;
+
+/**
+ * What mapping into sRGB did, from the deltaEOK it moved the color. Only a
+ * distance within rounding noise counts as unchanged: `inGamut` allows a small
+ * tolerance, and `toGamut` still clips a color that is just past the edge.
  */
 export function describeMapping(distance: number): string {
-  if (distance === 0)
+  if (distance < ROUNDING_NOISE)
     return "Already inside sRGB, so mapping leaves it unchanged.";
   if (distance < JUST_NOTICEABLE) {
     return "Below the just-noticeable difference: the sRGB version will likely look the same.";

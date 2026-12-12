@@ -49,7 +49,11 @@ export function mixColors(
   return mix(a, b, weight, mixOptions(space, hue));
 }
 
-function optionsSource(space: DemoSpace, hue: HueInterpolation): string {
+/** The options argument `mix` needs, as source; empty for the default space. */
+export function mixOptionsSource(
+  space: DemoSpace,
+  hue: HueInterpolation,
+): string {
   if (space === DEFAULT_MIX_SPACE) return "";
   const hueSource = isPolar(space) ? `, hue: "${hue}"` : "";
   return `, { space: "${space}"${hueSource} }`;
@@ -65,7 +69,7 @@ export function buildMixSample(settings: MixSettings): string {
     [
       `const colorA = new Color(${JSON.stringify(inputA)});`,
       `const colorB = new Color(${JSON.stringify(inputB)});`,
-      `const mixed = mix(colorA, colorB, ${weight}${optionsSource(space, hue)});`,
+      `const mixed = mix(colorA, colorB, ${weight}${mixOptionsSource(space, hue)});`,
       `console.log(formatColor(mixed)); ${OUTPUT_MARKER} ${formatColor(mixed)}`,
       `console.log(contrast(colorA, colorB).toFixed(${CONTRAST_DIGITS})); ${OUTPUT_MARKER} ${ratio}`,
     ],

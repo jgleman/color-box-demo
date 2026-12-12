@@ -1,8 +1,8 @@
 export type Theme = "light" | "dark";
 
 /**
- * localStorage key for the visitor's override. The inline script in index.html's <head> reads
- * the same key before first paint; `theme.test.ts` checks the two stay in step.
+ * localStorage key for the visitor's override. The pre-paint script that siteShell.ts writes
+ * into each page's <head> is built from this and THEME_ATTRIBUTE, so the two can't drift.
  */
 export const THEME_STORAGE_KEY = "color-box-theme";
 

@@ -25,7 +25,7 @@ OWN-WORLD: Unchanged Press Check world (DESIGN.md). New pieces: a chapter rail i
 vocabulary that opens the current chapter to its cards (on phones a one-line disclosure naming
 the current chapter); concept cards with a mono index link and sentence-case title on a rule;
 optional In CSS / Your browser / In color-box rows under soft rules; the live check drawn as
-filled or empty squares with Yes/No words.
+a check or cross icon with Yes/No words (squares read as checkboxes).
 
 STORY: The reader lands on a card, sees the figure, reads two or three sentences, checks what
 their own browser supports, follows the link to try it in the showcase, or moves on through the

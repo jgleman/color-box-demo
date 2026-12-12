@@ -64,12 +64,13 @@ function edgePoints(edge: EdgePoint[]): string {
     .join(" ");
 }
 
-// Light line on a dark halo, so the outline reads over any plane color.
-const OUTLINE_STROKES = [
+// Light line on a dark halo, so the outline reads over any plane color. The key (PlaneKey)
+// draws its samples with the same strokes.
+export const OUTLINE_STROKES = [
   { color: "black", width: 3 },
   { color: "white", width: 1.5 },
 ] as const;
-const P3_DASH = "5 4";
+export const P3_DASH = "5 4";
 
 function EdgeLine({
   points,
@@ -94,7 +95,8 @@ function EdgeLine({
 interface PickerPlaneProps {
   value: OklchValue;
   displayGamut: DisplayGamut;
-  onChange: (value: OklchValue) => void;
+  /** Omit for a still figure: no thumb, no dragging. */
+  onChange?: (value: OklchValue) => void;
 }
 
 /**
@@ -138,8 +140,9 @@ function PickerPlane({ value, displayGamut, onChange }: PickerPlaneProps) {
     return () => cancelAnimationFrame(frame);
   }, [hue, edges, screenSpace]);
 
+  const isInteractive = onChange !== undefined;
   const drag = usePointerDrag(({ x, y }) =>
-    onChange({
+    onChange?.({
       ...value,
       lightness: roundChannel(1 - y),
       chroma: roundChannel(clamp(x * PLANE_MAX_CHROMA, PLANE_MAX_CHROMA)),
@@ -149,9 +152,9 @@ function PickerPlane({ value, displayGamut, onChange }: PickerPlaneProps) {
   return (
     <div
       aria-hidden="true"
-      className="relative aspect-[3/2] w-full cursor-crosshair touch-none select-none"
+      className={`relative aspect-[3/2] w-full select-none ${isInteractive ? "cursor-crosshair touch-none" : ""}`}
       data-picker-plane
-      {...drag}
+      {...(isInteractive ? drag : {})}
     >
       <canvas
         ref={canvasRef}
@@ -167,14 +170,16 @@ function PickerPlane({ value, displayGamut, onChange }: PickerPlaneProps) {
         <EdgeLine points={edgePoints(edges.srgb)} />
         <EdgeLine points={edgePoints(edges["display-p3"])} isDashed />
       </svg>
-      <div
-        className="pointer-events-none absolute size-5 -translate-1/2 rounded-full border-2 border-white shadow-[0_0_0_1.5px_black]"
-        style={{
-          left: `${(value.chroma / PLANE_MAX_CHROMA) * 100}%`,
-          top: `${(1 - value.lightness) * 100}%`,
-          backgroundColor: oklchString(value),
-        }}
-      />
+      {isInteractive ? (
+        <div
+          className="pointer-events-none absolute size-5 -translate-1/2 rounded-full border-2 border-white shadow-[0_0_0_1.5px_black]"
+          style={{
+            left: `${(value.chroma / PLANE_MAX_CHROMA) * 100}%`,
+            top: `${(1 - value.lightness) * 100}%`,
+            backgroundColor: oklchString(value),
+          }}
+        />
+      ) : null}
     </div>
   );
 }

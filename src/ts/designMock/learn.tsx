@@ -3,11 +3,11 @@ import ReactDOM from "react-dom/client";
 import "@/css/index.css";
 import { formatColor, toGamut } from "@jgleman/color-box";
 import PickerPlane from "@components/ColorPicker/PickerPlane";
-import type { OklchValue } from "@components/ColorPicker/oklch";
+import { type OklchValue, toColor } from "@components/ColorPicker/oklch";
 import { useDisplayGamut } from "@util/useDisplayGamut";
-import { BrowserCheck, type Check } from "./BrowserCheck";
+import { BrowserCheck, type BrowserTest } from "./BrowserCheck";
 import { ConceptCard } from "./ConceptCard";
-import { PlaneKey, toColor } from "./PickerSection";
+import PlaneKey from "@components/ColorPicker/PlaneKey";
 import { SiteFooter, SiteHeader } from "./SiteShell";
 
 const CHAPTERS = [
@@ -31,7 +31,7 @@ const CURRENT_CARD = "gamut";
 
 const EXAMPLE: OklchValue = { lightness: 0.85, chroma: 0.31, hue: 145 };
 
-const GAMUT_CHECKS: Check[] = [
+const GAMUT_CHECKS: BrowserTest[] = [
   {
     label: "Your screen reports Display P3 or wider",
     test: () => window.matchMedia("(color-gamut: p3)").matches,
@@ -133,12 +133,8 @@ function GamutFigure() {
   const displayGamut = useDisplayGamut();
   return (
     <>
-      <div className="pointer-events-none border border-rule">
-        <PickerPlane
-          value={EXAMPLE}
-          displayGamut={displayGamut}
-          onChange={() => {}}
-        />
+      <div className="border border-rule">
+        <PickerPlane value={EXAMPLE} displayGamut={displayGamut} />
       </div>
       <PlaneKey value={EXAMPLE} />
       <figcaption className="mt-2 text-xs text-ink-soft">
@@ -149,6 +145,7 @@ function GamutFigure() {
 }
 
 function MappingFigure() {
+  const displayGamut = useDisplayGamut();
   const color = toColor(EXAMPLE);
   const mapped = toGamut(color, "srgb");
   return (
@@ -168,6 +165,15 @@ function MappingFigure() {
       </div>
       <figcaption className="mt-2 text-xs text-ink-soft">
         Same lightness and hue; less chroma.
+        {displayGamut === "srgb" ? (
+          <>
+            {" "}
+            <Draft>
+              Your screen can&rsquo;t show the Display P3 color, so both halves
+              look the same here.
+            </Draft>
+          </>
+        ) : null}
       </figcaption>
     </>
   );

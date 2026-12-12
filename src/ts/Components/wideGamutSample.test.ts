@@ -32,6 +32,11 @@ describe("describeMapping", () => {
     expect(verdict("#336699")).toMatch(/unchanged/);
   });
 
+  // The picker's colors are OKLCH; converting to sRGB and back leaves about 1e-16 of rounding.
+  it("calls an in-gamut OKLCH color unchanged despite rounding", () => {
+    expect(verdict("oklch(0.5 0.1 250)")).toMatch(/unchanged/);
+  });
+
   // inGamut has a tolerance; toGamut still clips red from 1.00005 to 1.
   it("doesn't call a color just past the edge unchanged", () => {
     const nearEdge = "color(srgb 1.00005 0.5 0.5)";
