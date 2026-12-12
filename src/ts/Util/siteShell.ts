@@ -8,6 +8,7 @@ export const THEME_INIT_MARKER = "<!-- site-theme-init -->";
 const HEADER_PATTERN = /<!-- site-header: (\S+) -->/g;
 /** Where a page shows the version outside its header (the library page's intro). */
 export const VERSION_MARKER = "<!-- library-version -->";
+export const FOOTER_MARKER = "<!-- site-footer -->";
 
 export function headerMarker(page: string): string {
   return `<!-- site-header: ${page} -->`;
@@ -175,13 +176,31 @@ function siteHeader(
     </header>`;
 }
 
+// The year is the reader's local year, set as the footer is parsed; without JavaScript it's
+// blank, which reads fine ("© Jason Gleman").
+function siteFooter(): string {
+  return `<footer class="flex flex-col gap-4 border-t border-rule px-5 py-6 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between md:px-12">
+      <p class="flex items-center gap-2">
+        <a href="https://jgleman.com"><img alt="jgleman.com" src="https://jgleman.com/robot.png" width="25" height="25" /></a>
+        &copy; <span data-year></span> Jason Gleman
+      </p>
+      <p>
+        <a class="underline hover:text-ink" href="https://github.com/jgleman/color-box-demo">color-box demo on GitHub</a>
+      </p>
+      <script>
+        document.querySelector("[data-year]").textContent = new Date().getFullYear();
+      </script>
+    </footer>`;
+}
+
 /**
- * Replaces the theme-script, header and version markers in a page's HTML.
+ * Replaces the theme-script, header, version and footer markers in a page's HTML.
  * @throws if a header marker names a page that isn't in PAGES.
  */
 export function injectSiteShell(html: string, options: ShellOptions): string {
   return html
     .replace(THEME_INIT_MARKER, () => themeInitScript())
+    .replace(FOOTER_MARKER, () => siteFooter())
     .replace(VERSION_MARKER, () =>
       versionBadge(options.version, "inline-block"),
     )

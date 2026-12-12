@@ -4,7 +4,7 @@ Supersedes the single-page layout of `2026-12-10-color-box-v3-redesign.md` (task
 there; its task 23, the release, now waits for this plan). The v3 release waits for both pages.
 Red-teamed 2026-12-11; the amendments are folded in below.
 
-**Where things stand (2026-12-12):** tasks 1-5, 7-14 and 2a done; task 6 (deploy check) tabled to task 29. Run inline, no per-task commits. The
+**Where things stand (2026-12-12):** tasks 1-5, 7-17 and 2a done; task 6 (deploy check) tabled to task 29. Run inline, no per-task commits. The
 single page is finished and reviewed (old plan tasks 1-22) and everything on branch
 `v3-redesign` is uncommitted. Reusable starting points: sample builders and their tests
 (`src/ts/Components/*Sample.ts`), `ColorField`, `ColorSwatch/`, `CodeSample`, `CopyToClipboard`,
@@ -345,20 +345,52 @@ Every claim on either page is fact-checked and approved, as for the single page.
 
 ### Phase 5: Learn
 
-- [ ] 15. Card outline: the ~25 concepts with id, chapter, visual (static or interactive), and
+- [x] 15. Card outline: the ~25 concepts with id, chapter, visual (static or interactive), and
       which optional parts each has; a target length per chapter — `src/ts/Util/concepts.ts`
       (+ test) (complex)
       Verify: maintainer approves the outline; ids unique; test checks every showcase Learn link
       resolves to a concept id.
-- [ ] 16. `ConceptCard`, `BrowserCheck`, chapter rail and A-Z index, to the approved mock —
+      Drafted 2026-12-12: 25 cards (3/6/6/4/3/3), 4 interactive (chroma, gamut, opacity,
+      mixing), optional parts on 11; 3,100 words in all. Tests: unique ids, every showcase
+      Learn link resolves, every Learn claim in the claim map on exactly one card in its
+      chapter, optional parts on under half the cards, word budgets 80-150 per card. Claim 73
+      moved to ch1 in the claim map. Two cards have no approved claims yet (relative-colors,
+      gradients): new copy. Approved by the maintainer 2026-12-12, both new-copy cards kept.
+- [x] 16. `ConceptCard`, `BrowserCheck`, chapter rail and A-Z index, to the approved mock —
       `src/ts/Components/Learn/` (standard)
       Verify: component tests; headless — `/learn/#gamut` scrolls to the card; rail marks the
       current chapter; checks report correctly in Chrome and Firefox (Firefox: no P3).
-- [ ] 17. Build-time pre-render of Learn: a local Vite plugin renders the Learn app into
+      Done 2026-12-12. `Learn/`: `Learn` (page), `ConceptCard` and `BrowserCheck` (from the
+      mock), `ChapterRail` + `ChapterList`, `AzIndex` (terms from a new `terms` field on each
+      concept), `Draft`, `useCurrentChapter`, and `cardContent.tsx`, where the chapter tasks
+      register each card's copy; unwritten cards show the outline (visual, Draft line, their
+      optional rows). The footer moved into the shared shell (`<!-- site-footer -->`) so
+      Learn has it; the mocks (`designMock/`, `mock-*.html`) are deleted.
+      Headless at 1440 and 390: following #gamut, #index and #chapter-2 after load scrolls to
+      each and the rail marks chapters 4, 6 and 2 (the rail reads positions on every
+      crossing, so long jumps land right). Not yet: a fresh load of /learn/#gamut doesn't
+      scroll, because the cards render after load; task 17's pre-render fixes it and its
+      verify covers it. No card has a BrowserCheck yet, so the Chrome/Firefox check moves to
+      the first chapter that adds one (task 19, Oklab and OKLCH).
+- [x] 17. Build-time pre-render of Learn: a local Vite plugin renders the Learn app into
       `learn/index.html`; `learn.tsx` hydrates it — `vite.config.ts`, `src/ts/learn.tsx`
       (complex)
       Verify: `dist/learn/index.html` contains the card text; with JavaScript disabled the page
       reads and links work; no hydration warnings in the console; live checks fill in after load.
+      Done 2026-12-12. `learn/index.html` has `<!-- prerender -->` in its root; the
+      `learn-prerender` plugin fills it with `renderLearn()` (`src/ts/learnPrerender.tsx`,
+      `renderToString`, not `renderToStaticMarkup`: hydration needs its text separators),
+      loaded through Vite's SSR loader: the dev server's own, or a throwaway one in a build
+      (own cache dir, no dep pre-bundling; sharing `node_modules/.vite` broke a running dev
+      server with 504 "Outdated Optimize Dep"). `learn.tsx` uses `hydrateRoot`. A missing
+      marker throws, so the build fails rather than shipping an empty page.
+      Checked: `dist/learn/index.html` has all 25 cards, the h1 and the index; every one of
+      its 32 in-page links has a target in the static HTML (the no-JavaScript check: I
+      couldn't turn JavaScript off in the headless tool, so this is checked on the HTML).
+      Fresh load of /learn/#gamut at 1440 and 390, build and dev: scrolls to the card, rail
+      on chapter 4, theme button mounted, no console errors or warnings (so no hydration
+      warnings). Live checks: none on the page yet; BrowserCheck renders "Checking" on the
+      server by design (tested), and task 19 checks the fill-in.
 - [ ] 18. Chapter 1, How screens make color (complex)
 - [ ] 19. Chapter 2, Color spaces (complex)
 - [ ] 20. Pace review with the maintainer: time spent on chapters 1-2 against what's left; record
@@ -424,7 +456,7 @@ Every claim on either page is fact-checked and approved, as for the single page.
   the lightness-0 point's chroma is pinned to 0, removing the spike from `inGamut`'s
   tolerance). Still to design (tasks 4, 8): a legend for the outlines (solid = sRGB edge,
   dashed = P3 edge).
-- The card list and chapter lengths (task 15).
+- ~~The card list and chapter lengths (task 15).~~ **Approved** 2026-12-12: `src/ts/Util/concepts.ts`.
 - ~~Where the swatch warnings end up.~~ **Dropped from the showcase** (maintainer, 2026-12-12):
   the color bar and picker status already say whether a color fits sRGB, and the Gamut panel
   states it; what the visitor's screen shows lives on Learn's Gamut card ("Your browser").

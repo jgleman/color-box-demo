@@ -51,6 +51,6 @@ over the top of the page while the panels stay visible below and recolor live as
 (chevron turns in 120ms, none under reduced motion). Escape or Done closes it and returns focus
 to the bar.
 
-Mock: `mock-showcase.html` (dev only), approved state recorded in the plan's task 4.
+Built: `index.html` + `src/ts/Components/Playground/` (tasks 8-14). The task 4 mock is deleted; it is in git at cb04f74 (`mock-showcase.html`).
 
 Unresolved: where the swatch warnings live (task 10); the default color (task 9).

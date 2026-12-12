@@ -14,12 +14,6 @@
     <script src="prism.js" defer></script>
     <link href="prism.css" rel="stylesheet" type="text/css" />
     <link href="/src/css/index.css" rel="stylesheet" type="text/css" />
-    <script type="text/javascript">
-      document.addEventListener("DOMContentLoaded", function () {
-        let c = document.getElementById("y");
-        if (c) c.innerText = new Date().getFullYear();
-      });
-    </script>
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
     <a
@@ -207,26 +201,6 @@ console.log(formatColor(toGamut(darker, "srgb"))); // → rgb(0 123.6137 37.2875
         </section>
       </div>
     </main>
-    <footer
-      class="flex flex-col gap-4 border-t border-rule px-5 py-6 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between md:px-12"
-    >
-      <p class="flex items-center gap-2">
-        <a href="https://jgleman.com"
-          ><img
-            alt="jgleman.com"
-            src="https://jgleman.com/robot.png"
-            width="25"
-            height="25"
-        /></a>
-        &copy; <span id="y"></span> Jason Gleman
-      </p>
-      <p>
-        <a
-          class="underline hover:text-ink"
-          href="https://github.com/jgleman/color-box-demo"
-          >color-box demo on GitHub</a
-        >
-      </p>
-    </footer>
+    <!-- site-footer -->
   </body>
 </html>

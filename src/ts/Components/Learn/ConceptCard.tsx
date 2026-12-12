@@ -1,4 +1,3 @@
-// Design mock (two-page plan, task 4): a Learn concept card. Task 16 builds it.
 import type { ReactNode } from "react";
 
 interface ConceptCardProps {
@@ -30,7 +29,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
  * One concept, as a plate: index and title on a rule, the Show figure beside the Explain text
  * once the card itself is wide enough, then the optional rows.
  */
-export function ConceptCard({
+function ConceptCard({
   id,
   index,
   title,
@@ -73,3 +72,5 @@ export function ConceptCard({
     </article>
   );
 }
+
+export default ConceptCard;

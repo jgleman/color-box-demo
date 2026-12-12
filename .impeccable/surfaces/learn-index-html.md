@@ -46,6 +46,6 @@ verdict, DESIGN.md, and every shipping raster carrying its provenance
 Signature interaction and motion: the rail marks the current chapter and card as you scroll
 (120ms tick fill, none under reduced motion); live checks fill in after load.
 
-Mock: `mock-learn.html` (dev only), approved state recorded in the plan's task 4.
+Built: `learn/index.html` + `src/ts/Components/Learn/` (task 16). The task 4 mock is deleted; it is in git at cb04f74 (`mock-learn.html`).
 
 Unresolved: the card list and chapter lengths (task 15).

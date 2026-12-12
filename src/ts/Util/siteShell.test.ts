@@ -3,6 +3,7 @@ import * as path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  FOOTER_MARKER,
   headerMarker,
   THEME_INIT_MARKER,
   VERSION_MARKER,
@@ -127,6 +128,19 @@ describe.each(PAGES)("%s", (page) => {
 
   it("asks for the shared header", () => {
     expect(html).toMatch(/<!-- site-header: (library|learn) -->/);
+  });
+
+  it("asks for the shared footer", () => {
+    expect(html).toContain(FOOTER_MARKER);
+  });
+});
+
+describe("injectSiteShell: footer", () => {
+  it("fills the footer marker with the footer and its year script", () => {
+    const html = injectSiteShell(FOOTER_MARKER, OPTIONS);
+    expect(html).toMatch(/<footer[\s\S]*Jason Gleman[\s\S]*<\/footer>/);
+    expect(html).toContain("getFullYear");
+    expect(html).toContain("https://github.com/jgleman/color-box-demo");
   });
 });
 

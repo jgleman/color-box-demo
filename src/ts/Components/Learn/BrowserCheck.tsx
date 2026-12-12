@@ -1,4 +1,3 @@
-// Design mock (two-page plan, task 4): the "Your browser" live check. Task 16 builds it.
 import { useEffect, useState } from "react";
 import Check from "@components/Images/Check";
 import XMark from "@components/Images/XMark";
@@ -34,7 +33,7 @@ const RESULT_WORDS: Record<Result, string> = {
   no: "No",
 };
 
-export function BrowserCheck({ checks }: { checks: BrowserTest[] }) {
+function BrowserCheck({ checks }: { checks: BrowserTest[] }) {
   const [results, setResults] = useState<Result[]>(() =>
     checks.map(() => "checking"),
   );
@@ -66,3 +65,5 @@ export function BrowserCheck({ checks }: { checks: BrowserTest[] }) {
     </div>
   );
 }
+
+export default BrowserCheck;
